@@ -4,6 +4,8 @@ Obsidian plugin that converts a Markdown article into native blocks for vc.ru an
 
 The plugin is desktop only (Obsidian 1.5.0 or newer, `isDesktopOnly: true`) and does not upload images to the platforms. Dzen and Smartlab receive images as data URIs, vc.ru keeps the `![[...]]` embed as plain text.
 
+Privacy: the plugin only writes the finished payload to the clipboard and never reads it, so text you copied elsewhere stays untouched. Nothing leaves your machine: there are no network requests, no telemetry and no image uploads. Image files are read from the vault locally, and the article stays in the vault and in the clipboard until you paste it yourself. The web converter works the same way: one local HTML file, no server and no requests, selected images live in the browser tab only.
+
 Install from the [latest release](https://github.com/skushnarev/naborschik/releases/latest): download `main.js` and `manifest.json`, put them into `<vault>/.obsidian/plugins/naborschik` and enable the plugin in Settings → Community plugins. Or install [BRAT](https://github.com/TfTHacker/obsidian42-brat) and add `https://github.com/skushnarev/naborschik` as a beta plugin.
 
 ---
@@ -64,6 +66,12 @@ make plugin-link VAULT=/путь/к/хранилищу
 | Смартлаб | `text/html` и `plain` | H2 как h3, H3 как h4, код в `pre` без `code`, таблица таблицей. |
 
 У HTML-выходов `plain` остаётся читаемым текстом без тегов: он нужен, если rich-вставка недоступна. Картинки не загружаются на площадки, но читаются из хранилища: Дзен и Смартлаб получают `img` с data URI и шириной, vc.ru получает строку `![[...]]` текстом, замена ручная. Ненайденный файл оставляет текст и даёт предупреждение. Пустая заметка не затирает буфер и даёт уведомление `Нечего копировать`. Успешное копирование показывает число символов и предупреждений, первая причина и ссылка `Подробнее` объясняют, что править. Подробности предупреждений по-прежнему идут в консоль.
+
+## Приватность
+
+Плагин только пишет готовый payload в буфер и никогда его не читает: то, что вы скопировали в другом приложении, остаётся нетронутым. Данные не уходят в сеть: нет внешних запросов, телеметрии и загрузки картинок на площадки. Файлы картинок читаются из хранилища локально, Дзен и Смартлаб получают `img` с data URI, vc.ru получает вставку `![[...]]` текстом. Текст статьи остаётся в хранилище и в буфере, дальше его переносите вы сами.
+
+Веб-версия устроена так же: локальный `public/index.html` без сервера и запросов в сеть, выбранные картинки живут только в памяти вкладки.
 
 ## Веб-версия конвертера
 
