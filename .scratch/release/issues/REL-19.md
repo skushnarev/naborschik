@@ -1,13 +1,14 @@
 ---
 id: REL-19
 title: "Типизировать JSON в тестах без unsafe-правил"
-status: doing
+status: done
 area: release
 kind: refactor
 severity: P3
 milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
+resolution: fixed
 updated: 2026-11-28
 ---
 
@@ -33,3 +34,11 @@ updated: 2026-11-28
 
 - `no-floating-promises` в тестах: правило отключено в `eslint.config.mjs`, потому что `node:test` сам дожидается промисов.
 - Unsafe-правила в `src/`: это REL-10.
+
+## Итог
+
+Заведён `test/support/json.ts`: `readJson` возвращает `unknown`, `asRecord` и `stringField` сужают значение, `readCases` читает массив кейсов фикстуры в пару `markdown` и `expected`. Файл лежит вне маски `test/*.test.ts`, поэтому отдельным тестом не запускается. На помощник переведены `test/dzen.test.ts`, `test/smartlab.test.ts`, `test/vcru.test.ts`, `test/manifest.test.ts` и `test/version.test.ts`; `eslint-disable` и `as any` не понадобились.
+
+`make lint` по шести файлам чистый, `make test` даёт 130 из 130, `make check` зелёный. Полный `make lint` остаётся красным только на `Modal.setTitle` в `src/plugin/warning-modal.ts`, это REL-20. Версия осталась `0.1.6`.
+
+Ревью нашло дублирование чтения фикстур в трёх тестах: оно убрано в `readCases`, внутренние `asArray` и `asString` перестали экспортироваться. Находку про тип коммита отклонили: правка целиком в тестах, по `AGENTS.md` это `test`, а не `refactor`.
