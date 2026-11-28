@@ -1,7 +1,7 @@
 ---
 id: REL-10
 title: "Типизировать значение в renderInlineToken без unsafe assignment"
-status: todo
+status: done
 area: release
 kind: refactor
 severity: P3
@@ -9,6 +9,7 @@ milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-28
+resolution: fixed
 ---
 
 ## Проблема
@@ -34,3 +35,13 @@ updated: 2026-11-28
 ## Вне рамок
 
 - Лишнее экранирование в `src/core/parse.ts:160`: REL-09.
+
+## Итог
+
+Значение нестандартного токена разбирает `genericInlineText` с параметром `unknown`: `text` берётся только если это строка, иначе `raw`, иначе пустая строка. `any` больше не присваивается, `as any` и `eslint-disable` не понадобились.
+
+Для нестроковых `text` (число, объект) поведение осознанно изменилось: раньше `String(value)` давал `"42"` или `"[object Object]"`, теперь берётся `raw` или пустая строка. У токенов marked и его расширений `text` это строка, поэтому разбор статей не меняется; случай зафиксирован тестом.
+
+`renderInlineToken` экспортирован, чтобы тест вызвал ветку `default` напрямую: `parse` не принимает расширения marked и не может породить нестандартный токен. Тест проверяет и `escapeHtml` на запасном `raw`.
+
+`make lint ARGS="src/core/parse.ts"`, `make test` и `make check` зелёные.

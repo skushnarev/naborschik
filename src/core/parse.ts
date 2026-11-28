@@ -295,7 +295,20 @@ function restorePlaceholders(html: string, state: ParseState): string {
 		});
 }
 
-function renderInlineToken(token: Token, state: ParseState): string {
+/**
+ * Текст нестандартного инлайн-токена.
+ *
+ * Расширения marked кладут в токен произвольные поля, поэтому берём `text`,
+ * только если это строка, иначе `raw`, иначе пустую строку.
+ */
+function genericInlineText(token: unknown): string {
+	if (typeof token !== "object" || token === null) return "";
+	const { text, raw } = token as { text?: unknown; raw?: unknown };
+	const value = typeof text === "string" ? text : raw;
+	return typeof value === "string" ? value : "";
+}
+
+export function renderInlineToken(token: Token, state: ParseState): string {
 	switch (token.type) {
 		case "text": {
 			const text = token as Tokens.Text;
@@ -329,8 +342,7 @@ function renderInlineToken(token: Token, state: ParseState): string {
 		default: {
 			const generic = token as Tokens.Generic;
 			if (generic.tokens) return renderInline(generic.tokens, state);
-			const value = generic.text != null ? generic.text : generic.raw || "";
-			return escapeHtml(String(value));
+			return escapeHtml(genericInlineText(token));
 		}
 	}
 }

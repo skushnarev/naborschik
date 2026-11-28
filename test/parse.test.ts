@@ -1,7 +1,8 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { parse } from "../src/core/parse.ts";
+import type { Token } from "marked";
+import { parse, renderInlineToken } from "../src/core/parse.ts";
 
 test("пустой вход даёт пустой документ", () => {
 	assert.deepEqual(parse(""), { blocks: [], warnings: [] });
@@ -235,4 +236,14 @@ test("синтаксис Obsidian внутри кода не трогается"
 		blocks: [{ type: "text", html: "<p>Код ![[star.png]] и ==x==.</p>", text: "Код ![[star.png]] и ==x==." }],
 		warnings: []
 	});
+});
+
+test("нестандартный инлайн-токен берёт text, затем raw, затем пустую строку", () => {
+	const state = { warnings: [], placeholders: [], imageTokens: [] };
+	const render = (token: unknown) => renderInlineToken(token as Token, state);
+
+	assert.equal(render({ type: "custom", text: "метка", raw: "{{метка}}" }), "метка");
+	assert.equal(render({ type: "custom", text: null, raw: "<raw>" }), "&lt;raw&gt;");
+	assert.equal(render({ type: "custom", text: 42, raw: "<raw>" }), "&lt;raw&gt;");
+	assert.equal(render({ type: "custom" }), "");
 });
