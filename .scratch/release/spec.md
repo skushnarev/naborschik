@@ -42,8 +42,22 @@ release-please сам создаёт GitHub Release и тег, поэтому о
 - `REL-01` - релизный workflow GitHub Actions и артефакты.
 - `REL-02` - release-please, версия и changelog.
 - `REL-03` - установка из релиза, BRAT, `LICENSE` и подача в каталог Community.
+- `REL-04` - unsafe `innerHTML` в `web/main.ts`.
+- `REL-05` - статические стили в `web/main.ts`.
+- `REL-06` - `document.createElement` в `web/main.ts`.
+- `REL-07` - предупреждение `createElement` в `src/plugin/warning-modal.ts`.
+- `REL-08` - устаревший `execCommand` в `web/main.ts`.
+- `REL-09` - лишнее экранирование в `src/core/parse.ts`.
+- `REL-10` - unsafe assignment в `src/core/parse.ts`.
+- `REL-11` - предупреждение `this: void` вокруг `setSubmenu`.
+- `REL-12` - английское описание в README.
+- `REL-13` - доступ к буферу и приватность в README.
+- `REL-14` - GitHub artifact attestations.
+- `REL-15` - релиз `0.1.7` и повторное ревью каталога.
 
 `REL-01` даёт CI и релиз по тегу. `REL-02` заменяет ручной бамп и тег на release-please. `REL-03` идёт после обоих, потому что описывает уже работающий релиз.
+
+Ревью `0.1.6` завершилось `Failed`, поэтому замечания разобраны по одной задаче на пункт: ошибки `innerHTML` и стилей в `web/main.ts` это REL-04 и REL-05, предупреждения в `src/` это REL-07, REL-09, REL-10 и REL-11, рекомендации по README, буферу и attestations это REL-12, REL-13 и REL-14. `REL-06` и `REL-08` закрывают остальные предупреждения веб-конвертера. `REL-15` выпускает `0.1.7` и повторяет ревью, когда закрыты REL-04..REL-14.
 
 ## Критерий готовности
 
