@@ -28,7 +28,7 @@ updated: 2026-11-28
 - Добавить devDependencies: `eslint`, `eslint-plugin-obsidianmd`, `typescript-eslint`. Версии согласовать с peer-требованиями: ESLint 9.19 или новее, typescript-eslint 8.35.1 или новее.
 - Добавить `eslint.config.mjs` с `obsidianmd.configs.recommended` и `parserOptions.projectService`. Игнорировать `node_modules`, `dist`, `public`, `main.js`, `esbuild.config.mjs` и `bin/`: это сборка и Node-скрипты вне tsconfig.
 - Линтить `src/`, `web/`, `test/` и корневые `package.json`, `manifest.json`, `LICENSE`. Ревью каталога нашло замечания и в `web/`, поэтому ограничение только `src/` не даёт паритета.
-- Добавить цель `make lint`. В `make check` включить после того, как известные замечания REL-06..REL-14 закрыты, иначе CI станет красным на текущем дереве.
+- Добавить цель `make lint` отдельно от `make check`, с необязательным `ARGS` для одного файла: `make lint ARGS="src/core/parse.ts"`. Включение в общие проверки это REL-18.
 - Прогнать линтер на текущем дереве и сверить находки с REL-04..REL-14. Новые замечания завести отдельными задачами, уже известные не дублировать.
 - Описать `make lint` в `AGENTS.md` и `README.md`, если там перечислены проверки.
 - Прогнать `make check` и `make public`.
@@ -36,7 +36,8 @@ updated: 2026-11-28
 ## Приёмка
 
 - `make lint` запускает recommended-набор `eslint-plugin-obsidianmd` на `src/`, `web/`, `test/` и корневых файлах.
-- `make check` включает линт и падает на ошибках, CI это подтверждает.
+- `make lint ARGS="путь"` проверяет один файл, чтобы задача могла подтвердить своё замечание, не дожидаясь остальных.
+- `make lint` работает отдельно и не меняет поведение `make check` до REL-18.
 - Находки совпадают с замечаниями ревью `0.1.6` или расхождения объяснены.
 - `make typecheck`, `make test`, `make build` и `make public` работают как раньше.
 - Версия плагина не поднимается.
@@ -48,4 +49,5 @@ updated: 2026-11-28
 - `obsidian-plugin-validator` в `make check`: старый набор правил, проверка `versions.json` и лишняя сетевая установка.
 - `oplint` и `obsidian-check`: пакетов нет в npm.
 - Правила сверх recommended, ручная проверка дизайна, безопасности и приватности.
+- Включение линта в `make check`: это REL-18.
 - Релиз `0.1.7` и повторное ревью: это REL-15.

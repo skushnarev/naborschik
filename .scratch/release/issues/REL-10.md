@@ -21,11 +21,13 @@ updated: 2026-11-28
 - Заменить присваивание на явную проверку и приведение, например через `typeof value === "string"`.
 - Проверить, что фолбэк на `raw` и пустую строку сохранён.
 - Добавить тест на нестандартный токен, если такого нет.
+- После REL-16 прогнать `make lint ARGS="src/core/parse.ts"` и убедиться, что `no-unsafe-assignment` ушло.
 - Прогнать `make check`.
 
 ## Приёмка
 
 - В `src/core/parse.ts` нет `no-unsafe-assignment` в этом месте.
+- `make lint` по `src/core/parse.ts` не показывает `no-unsafe-assignment` в этом месте.
 - Разбор нестандартных токенов не меняется.
 - `make check` зелёный.
 

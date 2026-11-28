@@ -6,7 +6,7 @@ area: release
 kind: chore
 severity: P1
 milestone: next
-blocked_by: ["REL-04", "REL-05", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11", "REL-12", "REL-13", "REL-14"]
+blocked_by: ["REL-04", "REL-05", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11", "REL-12", "REL-13", "REL-14", "REL-18"]
 spec: .scratch/release/spec.md
 updated: 2026-11-28
 ---
@@ -17,7 +17,7 @@ updated: 2026-11-28
 
 ## Что сделать
 
-- Дождаться закрытия REL-04..REL-14.
+- Дождаться закрытия REL-04..REL-14 и REL-18.
 - Прогнать `make check`, `make public` и `make version-check`.
 - Выпустить `0.1.7` через release-please: нужен `fix` или `feat`, `docs` и `chore` релиз не создают.
 - Убедиться, что в релизе лежат `main.js`, `manifest.json` и, если появился, `styles.css`.
