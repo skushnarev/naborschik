@@ -163,12 +163,13 @@ npm install
 make docs-check
 make core-check
 make version-check
+make lint
 make test
 make check
 make hooks
 ```
 
-`make test` гоняет тесты плагина и веб-сборки. `make core-check` проверяет, что ядро, адаптеры и веб-конвертер не импортируют Obsidian. `make version-check` сверяет версию в `package.json`, `package-lock.json` и `manifest.json`. `make check` собирает всё вместе: документацию, чистоту ядра, версию, типы, тесты и сборку. `make hooks` ставит pre-commit с `make check`.
+`make test` гоняет тесты плагина и веб-сборки. `make core-check` проверяет, что ядро, адаптеры и веб-конвертер не импортируют Obsidian. `make version-check` сверяет версию в `package.json`, `package-lock.json` и `manifest.json`. `make lint` запускает recommended-набор `eslint-plugin-obsidianmd` на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяется один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы). Линт пока не входит в `make check`: включение это REL-18, поэтому на текущем дереве он красный из-за открытых замечаний. `make check` собирает всё вместе: документацию, чистоту ядра, версию, типы, тесты и сборку. `make hooks` ставит pre-commit с `make check`.
 
 `docs-check` проверяет front matter, ссылки, циклы блокировок и запрещает чеклисты и статусные таблицы в нарративных документах. `make golden` пересобирает golden-фикстуры из `src/`: запускать после правки `article.md` или осознанного изменения выходов.
 

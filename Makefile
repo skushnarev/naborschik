@@ -1,4 +1,4 @@
-.PHONY: status docs-check core-check version-check typecheck test check build dev golden public hooks agents plugin-link help
+.PHONY: status docs-check core-check version-check typecheck lint test check build dev golden public hooks agents plugin-link help
 
 help: ## Показать цели
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -17,6 +17,9 @@ version-check: ## Сверить версию в package.json, package-lock.json
 
 typecheck: ## Проверить типы TypeScript
 	./node_modules/.bin/tsc --noEmit
+
+lint: ## Линтер правил каталога Obsidian (ARGS="src/core/parse.ts")
+	./node_modules/.bin/eslint --max-warnings 0 $(if $(ARGS),$(ARGS),src web test package.json manifest.json LICENSE)
 
 test: ## Node-тесты плагина и веб-сборки
 	node --test test/*.test.ts

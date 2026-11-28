@@ -1,7 +1,8 @@
 ---
 id: REL-16
 title: "Поставить локальный линтер правил каталога Obsidian"
-status: todo
+status: done
+resolution: fixed
 area: release
 kind: chore
 severity: P2
@@ -51,3 +52,15 @@ updated: 2026-11-28
 - Правила сверх recommended, ручная проверка дизайна, безопасности и приватности.
 - Включение линта в `make check`: это REL-18.
 - Релиз `0.1.7` и повторное ревью: это REL-15.
+
+## Итог
+
+- Добавлены `eslint@^9.39.5`, `eslint-plugin-obsidianmd@^0.6.0` и `typescript-eslint@^8.74.0`. ESLint 10 не берём: у трёх пакетов плагина нет объявленной поддержки, npm печатает `ERESOLVE` и `npm ls` показывает `invalid`.
+- `eslint.config.mjs` включает `obsidianmd.configs.recommended` и `parserOptions.projectService`, игнорирует `node_modules`, `dist`, `public`, `main.js`, `esbuild.config.mjs` и `bin/`.
+- `make lint` линтит `src/`, `web/`, `test/` и корневые `package.json`, `manifest.json`, `LICENSE`. `make lint ARGS="src/core/parse.ts"` проверяет один файл. В `make check` цель не входит.
+- Для `test/**` отключён `@typescript-eslint/no-floating-promises`: `node:test` сам дожидается промисов из `test()`, первый прогон давал 129 таких ошибок без пользы.
+- Для `web/**` отключён `obsidianmd/prefer-active-doc`: веб-конвертер работает в обычном браузере, `activeDocument` в нём нет. Это объясняет 13 предупреждений первого прогона. Исключения записаны в `AGENTS.md` и `README.md`.
+- Первый прогон дал 199 проблем. После настройки осталось 57: 24 ошибки и 33 предупреждения. `make lint` запускается с `--max-warnings 0`, поэтому предупреждения тоже валят цель.
+- Находки совпали с ревью: `no-useless-escape` и `no-unsafe-assignment` в `src/core/parse.ts` (REL-09, REL-10), `unbound-method` в `src/plugin/menu.ts` (REL-11), `prefer-create-el` в `src/plugin/warning-modal.ts` и `web/main.ts` (REL-07, REL-06), `no-deprecated` на `execCommand` (REL-08). REL-04 и REL-05 уже закрыты, поэтому их замечаний в текущем дереве нет.
+- Новые замечания заведены отдельно: REL-19 (unsafe-типы JSON в тестах, 20 ошибок), REL-20 (`Modal.setTitle` требует 1.5.1 при `minAppVersion` 1.5.0), REL-21 (`prefer-create-el` в `web/preview.ts`).
+- `make check` зелёный: 129 тестов, типы и сборка проходят. `make public` собирает страницу. Версия плагина не менялась.
