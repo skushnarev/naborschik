@@ -23,12 +23,11 @@ function addSubmenu(menu: Menu, platforms: PlatformAdapter[], onCopy: CopyHandle
 			item.setTitle(SUBMENU_TITLE);
 
 			// setSubmenu() создаёт подменю сам и не принимает Menu аргументом.
-			const setSubmenu = item.setSubmenu;
-			if (typeof setSubmenu !== "function") {
+			if (typeof item.setSubmenu !== "function") {
 				throw new Error("MenuItem.setSubmenu недоступен");
 			}
 
-			const submenu = setSubmenu.call(item);
+			const submenu = item.setSubmenu();
 			for (const platform of platforms) {
 				addCopyItem(submenu, platform.title, platform, onCopy);
 			}
