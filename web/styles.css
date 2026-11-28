@@ -250,6 +250,11 @@ textarea {
 	tab-size: 2;
 }
 
+.copy-fallback {
+	position: fixed;
+	top: -1000px;
+}
+
 .stats {
 	display: flex;
 	flex-wrap: wrap;

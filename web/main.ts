@@ -617,8 +617,7 @@ function fallbackCopy(text: string): boolean {
 	const area = document.createElement("textarea");
 	area.value = text;
 	area.setAttribute("readonly", "");
-	area.style.position = "fixed";
-	area.style.top = "-1000px";
+	area.className = "copy-fallback";
 	document.body.appendChild(area);
 	area.select();
 

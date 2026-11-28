@@ -1,7 +1,8 @@
 ---
 id: REL-05
 title: "Убрать статические стили в web/main.ts"
-status: todo
+status: done
+resolution: fixed
 area: release
 kind: refactor
 severity: P1
@@ -26,6 +27,19 @@ updated: 2026-11-28
 - В `web/main.ts` нет прямых `style.*` присваиваний в строках 619-620.
 - Сканер не даёт `no-static-styles-assignment`.
 - `make check` зелёный.
+
+## Решения
+
+- Скрытое поле для запасного копирования получает класс `.copy-fallback` в `web/styles.css`: `position: fixed` и `top: -1000px`. Прямых `style.*` присваиваний в `fallbackCopy` больше нет.
+- `setCssProps` и `setCssStyles` не используем: это API Obsidian, а веб-сборка работает в браузере без него. Класс в `styles.css` работает и в `make public`.
+- Поле остаётся вне потока вёрстки, поэтому на страницу не влияет.
+
+## Итог
+
+- `web/main.ts` ставит `area.className = "copy-fallback"` вместо двух присваиваний стилей.
+- `web/styles.css` описывает `.copy-fallback`.
+- `test/web-safety.test.ts` падает на статическом присваивании `.style.<свойство> = "..."` в `web/*.ts`.
+- `make check` и `make public` зелёные.
 
 ## Вне рамок
 
