@@ -1,7 +1,7 @@
 ---
 id: REL-23
 title: "Не терять текст нестандартного токена с пустым tokens"
-status: todo
+status: doing
 area: release
 kind: bug
 severity: P3

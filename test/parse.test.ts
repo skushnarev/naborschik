@@ -247,3 +247,19 @@ test("нестандартный инлайн-токен берёт text, зат
 	assert.equal(render({ type: "custom", text: 42, raw: "<raw>" }), "&lt;raw&gt;");
 	assert.equal(render({ type: "custom" }), "");
 });
+
+test("пустой tokens не мешает тексту нестандартного токена", () => {
+	const state = { warnings: [], placeholders: [], imageTokens: [] };
+	const render = (token: unknown) => renderInlineToken(token as Token, state);
+
+	assert.equal(render({ type: "custom", text: "метка", tokens: [] }), "метка");
+	assert.equal(render({ type: "custom", raw: "{{raw}}", tokens: [] }), "{{raw}}");
+	assert.equal(render({ type: "custom", tokens: [] }), "");
+});
+
+test("непустой tokens нестандартного токена рендерится как вложенные токены", () => {
+	const state = { warnings: [], placeholders: [], imageTokens: [] };
+	const render = (token: unknown) => renderInlineToken(token as Token, state);
+
+	assert.equal(render({ type: "custom", text: "метка", tokens: [{ type: "text", text: "<b>", raw: "<b>" }] }), "&lt;b&gt;");
+});

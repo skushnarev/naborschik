@@ -341,7 +341,8 @@ export function renderInlineToken(token: Token, state: ParseState): string {
 			return "";
 		default: {
 			const generic = token as Tokens.Generic;
-			if (generic.tokens) return renderInline(generic.tokens, state);
+			// Пустой tokens это не содержимое: иначе text и raw токена теряются.
+			if (generic.tokens?.length) return renderInline(generic.tokens, state);
 			return escapeHtml(genericInlineText(token));
 		}
 	}
