@@ -1,7 +1,7 @@
 ---
 id: REL-26
 title: "Не терять текст токена списка с пустым tokens"
-status: todo
+status: done
 area: release
 kind: bug
 severity: P3
@@ -9,6 +9,7 @@ milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-28
+resolution: fixed
 ---
 
 ## Проблема
@@ -35,3 +36,7 @@ updated: 2026-11-28
 
 - Поддержка расширений marked в `parse`: отдельная задача, если понадобится.
 - Порядок `text` → `raw` для нестандартного токена: REL-23.
+
+## Итог
+
+Разбор дочернего токена пункта списка вынесен в `renderListChild`, проверка стала `child.tokens?.length`. Пустой `tokens` больше не перекрывает `text`, токен без содержимого и текста не добавляет пустую часть в пункт. Поведение для непустого `tokens` прежнее. Тесты покрывают обе ветки и падают на старом условии, golden не менялся, `make check` зелёный.
