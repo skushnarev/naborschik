@@ -1,13 +1,14 @@
 ---
 id: REL-18
 title: "Включить make lint в make check"
-status: blocked
+status: done
 area: release
 kind: chore
 severity: P2
 milestone: next
-blocked_by: ["REL-16", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11", "REL-19", "REL-20", "REL-21"]
+blocked_by: []
 spec: .scratch/release/spec.md
+resolution: fixed
 updated: 2026-11-28
 ---
 
@@ -36,3 +37,13 @@ REL-16 добавляет `make lint` отдельной целью. Пока в
 - Установка линтера и первый разбор находок: это REL-16.
 - Исправление замечаний: это REL-06..REL-11 и новые задачи по находкам.
 - Релиз `0.1.7` и повторное ревью: это REL-15.
+
+## Итог
+
+`lint` добавлен в зависимости цели `check` между `typecheck` и `test`. Поведение `make lint` не менялось: та же цель, тот же набор путей и `--max-warnings 0`. CI уже вызывал только `make check` в `ci.yml` и `release.yml`, отдельного шага линта не было, поэтому workflow не менялись: точка запуска одна.
+
+Документация: в `AGENTS.md` цель `make check` перечисляет линтер, в `README.md` убран абзац о том, что линт пока вне `check`, и `make check` описан вместе с линтером. Порядок перечисления совпадает с `Makefile`.
+
+Проверки: `make check` зелёный, в выводе идёт `eslint --max-warnings 0 src web test package.json manifest.json LICENSE`, 130 тестов и сборка. Для проверки приёмки в `src/core/html.ts` временно добавлены `console.log` и `const lintProbe: any = 1`: линтер дал ошибку `obsidianmd/rule-custom-message` и предупреждение `no-explicit-any`, `make check` упал на цели `lint` с кодом 2 и не дошёл до тестов и сборки. Правка откачена через `git checkout -- src/core/html.ts`, дерево чистое. `make public` собрал `public/index.html`, `make status --check` подтвердил 70 задач без ошибок схемы. Версия плагина осталась `0.1.6`.
+
+Ревью по двум осям на `HEAD~2` жёстких нарушений не нашло. Принято одно замечание: в `AGENTS.md` фраза «Линт входит в `make check`» дублировала следующую строку, она убрана, коммит доков поправлен через amend. Отклонены: тип коммита `build` при `kind: chore` (сборка и тулинг это `build`, так задача и была заказана), дублирование абзаца про `--max-warnings 0` между `AGENTS.md` и `README.md` (существовало до задачи, дифф его не добавляет), Shotgun Surgery (три файла предписаны задачей). Ось Spec отметила отсутствие закрытия и записи негативного прогона: это закрывается этим коммитом и разделом выше. Новых задач по находкам не появилось.
