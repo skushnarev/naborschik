@@ -1,7 +1,8 @@
 ---
 id: REL-03
 title: "Установка из релиза, BRAT и подача в каталог Community"
-status: doing
+status: done
+resolution: fixed
 area: release
 kind: chore
 severity: P2
@@ -43,8 +44,15 @@ updated: 2026-11-28
 - Ручную установку отдельно не проверяли: BRAT скачал те же артефакты из релиза.
 - Текущие требования каталога не требуют `versions.json`. Подача идёт через community.obsidian.md, не через PR в `obsidian-releases`.
 - README, `LICENSE` и спека обновлены. `manifest.json` сверен с требованиями: `id`, `name`, `description`, `author`, `minAppVersion` и `isDesktopOnly` проходят.
-- Заявка создана в community.obsidian.md: запись в draft, ревью `Pending` на версии `0.1.6`, commit `ac07a41`. Нужно нажать `Publish` после успешного ревью и исправить замечания, если они будут.
-- `LICENSE` и новый README появились в `0160fdb`, позже коммита ревью. Перед публикацией стоит прогнать `Review branch` по default branch: `Run preview scan`.
+## Итог
+
+- README, `LICENSE` и спека обновлены, коммит `0160fdb`. `make check` зелёный.
+- Заявка создана в community.obsidian.md. Ревью `0.1.6` / `ac07a41` завершилось `Failed`.
+- Ошибки: unsafe `innerHTML` в `web/main.ts` (418, 424, 432, 452, 467) и статические стили (619, 620).
+- Предупреждения: английский README, `src/core/parse.ts`, `src/plugin/menu.ts`, `src/plugin/warning-modal.ts`.
+- Рекомендации: GitHub artifact attestations и явное описание доступа к буферу.
+- Build verification, dependencies и network прошли.
+- Замечания разобраны в REL-04..REL-14. Публикация продолжится в REL-15 после исправлений.
 
 ## Вне рамок
 
