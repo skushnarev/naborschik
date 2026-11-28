@@ -1,7 +1,7 @@
 ---
 id: REL-11
 title: "Убрать предупреждение this: void вокруг setSubmenu"
-status: todo
+status: done
 area: release
 kind: refactor
 severity: P3
@@ -9,6 +9,7 @@ milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-28
+resolution: fixed
 ---
 
 ## Проблема
@@ -34,3 +35,11 @@ updated: 2026-11-28
 ## Вне рамок
 
 - Незадокументированное API `setSubmenu`: правило в `docs/obsidian-api.md` не меняется.
+
+## Итог
+
+Вызов переписан без отрыва метода: после проверки `typeof item.setSubmenu === "function"` идёт `item.setSubmenu()`, сохранённая ссылка и `call` убраны. Проверка `typeof`, `throw` и откат на плоские пункты в `catch` остались на месте, комментарий про аргумент подменю сохранён. Правило из `docs/obsidian-api.md` не менялось: тип остаётся необязательным, вызов живёт в одном месте, откат не требует метода.
+
+Теста на меню нет и в этой задаче он не появился: `src/plugin/menu.ts` импортирует `obsidian` на верхнем уровне, а в `test/` нет заглушки этого модуля, поэтому Node-тест не загрузит файл. Поведение не менялось: вызов через объект делает то же, что `setSubmenu.call(item)`, тот же guard и тот же откат. Отдельного теста ради перестановки двух строк не заводим, чтобы не тащить заглушку `obsidian` в тесты.
+
+`make lint ARGS="src/plugin/menu.ts"`, `make test` и `make check` зелёные. Живая проверка меню в Obsidian в этом окружении не выполнялась: она вынесена в REL-24, как требует `docs/agents/issue-tracker.md` для проверок, которые нельзя сделать в Node.
