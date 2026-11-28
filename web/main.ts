@@ -565,7 +565,7 @@ async function copyOutput(): Promise<void> {
 
 	if (!result) {
 		setTab("payload");
-		toast("Не удалось скопировать автоматически. Текст открыт во вкладке Payload.");
+		toast("Не удалось скопировать автоматически. Текст открыт во вкладке Payload, скопируй его вручную.");
 		return;
 	}
 
@@ -584,52 +584,34 @@ async function copyOutput(): Promise<void> {
 }
 
 async function copyText(text: string): Promise<"plain" | false> {
+	// Запасного пути через execCommand нет: он устарел. Веб-конвертер
+	// открывается как локальный файл, целевые браузеры считают file://
+	// безопасным контекстом и дают navigator.clipboard. Если API нет или
+	// запись запрещена, текст остаётся во вкладке Payload.
 	try {
-		if (navigator.clipboard?.writeText) {
-			await navigator.clipboard.writeText(text);
-			return "plain";
-		}
+		if (!navigator.clipboard?.writeText) return false;
+		await navigator.clipboard.writeText(text);
+		return "plain";
 	} catch {
-		// Ниже запасной путь через execCommand.
+		return false;
 	}
-
-	return fallbackCopy(text) ? "plain" : false;
 }
 
 async function copyHtml(html: string, plain: string): Promise<"rich" | "plain" | false> {
-	if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
-		try {
+	try {
+		if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
 			const item = new ClipboardItem({
 				"text/html": new Blob([html], { type: "text/html" }),
 				"text/plain": new Blob([plain], { type: "text/plain" })
 			});
 			await navigator.clipboard.write([item]);
 			return "rich";
-		} catch {
-			// Ниже пробуем текстовый буфер.
 		}
+	} catch {
+		// Ниже пробуем текстовый буфер.
 	}
 
 	return copyText(plain);
-}
-
-function fallbackCopy(text: string): boolean {
-	const area = document.createElement("textarea");
-	area.value = text;
-	area.setAttribute("readonly", "");
-	area.className = "copy-fallback";
-	document.body.appendChild(area);
-	area.select();
-
-	let ok = false;
-	try {
-		ok = document.execCommand("copy");
-	} catch {
-		ok = false;
-	}
-
-	document.body.removeChild(area);
-	return ok;
 }
 
 function toast(message: string): void {
