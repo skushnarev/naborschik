@@ -1,7 +1,7 @@
 ---
 id: REL-14
 title: "Добавить GitHub artifact attestations для релиза"
-status: todo
+status: doing
 area: release
 kind: chore
 severity: P3

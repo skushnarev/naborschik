@@ -8,6 +8,8 @@ Privacy: the plugin only writes the finished payload to the clipboard and never 
 
 Install from the [latest release](https://github.com/skushnarev/naborschik/releases/latest): download `main.js` and `manifest.json`, put them into `<vault>/.obsidian/plugins/naborschik` and enable the plugin in Settings → Community plugins. Or install [BRAT](https://github.com/TfTHacker/obsidian42-brat) and add `https://github.com/skushnarev/naborschik` as a beta plugin.
 
+`main.js` and `manifest.json` in each release carry GitHub build provenance attestations. After downloading them, run `gh attestation verify main.js -R skushnarev/naborschik` and the same command for `manifest.json` to confirm the files were built by this repository's release workflow.
+
 ---
 
 Плагин для Obsidian: превращает Markdown статьи в блоки vc.ru и HTML-фрагменты для Дзена и Смартлаба. Выделение или заметка целиком разбираются один раз, выбранный адаптер площадки кладёт готовый выход в буфер.
@@ -48,6 +50,15 @@ make plugin-link VAULT=/путь/к/хранилищу
 Версию, `CHANGELOG.md`, тег и GitHub Release ведёт release-please. Он собирает изменения из Conventional Commits, открывает release PR с новой версией в `package.json`, `package-lock.json` и `manifest.json`, а после merge ставит тег без префикса `v` и создаёт релиз. `make version-check` сверяет версию в трёх файлах, а с `ARGS="0.1.6"` ещё и с тегом. Проверка входит в `make check`.
 
 Ручной бамп больше не нужен: версия меняется только в release PR. Настройка лежит в `release-please-config.json` и `.release-please-manifest.json`. После релиза workflow `.github/workflows/release.yml` собирает `dist/`, прогоняет `make check` и прикладывает к релизу `main.js` и `manifest.json`, а `styles.css`, если он есть в сборке. `dist/` не коммитится.
+
+Релизные файлы получают GitHub artifact attestations: workflow подписывает `main.js` и `manifest.json` через Sigstore и привязывает их к репозиторию, коммиту и workflow. Проверить скачанный файл можно через GitHub CLI: нужен установленный `gh` и вход через `gh auth login`.
+
+```bash
+gh attestation verify main.js -R skushnarev/naborschik
+gh attestation verify manifest.json -R skushnarev/naborschik
+```
+
+Команда сверяет SHA-256 файла с аттестацией и падает, если файл собран не этим репозиторием. Аттестация создаётся только в прогоне, где release-please выпустил релиз (`release_created`), а не на каждом push в `main`. Для неё у job есть права `id-token: write` и `attestations: write`. Репозиторий публичный, поэтому подпись идёт через публичный Sigstore.
 
 Релиз появляется на `feat` и `fix`: `feat` поднимает минор, `fix` патч. `chore`, `docs`, `test`, `build` и `ci` в changelog не попадают и релиз не создают.
 

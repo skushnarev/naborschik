@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - name: Забрать код
         uses: actions/checkout@v7
@@ -53,6 +55,13 @@ jobs:
         env:
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
         run: make version-check ARGS="$TAG_NAME"
+
+      - name: Аттестовать артефакты
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/main.js
+            dist/manifest.json
 
       - name: Приложить артефакты
         env:
