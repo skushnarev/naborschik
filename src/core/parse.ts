@@ -357,6 +357,19 @@ function inlineToPlain(tokens: Token[] | undefined, state: ParseState): string {
 	return htmlToText(renderInline(tokens, state)).trim();
 }
 
+/**
+ * HTML одного дочернего токена пункта списка.
+ *
+ * Пустой `tokens` это не содержимое: иначе текст токена теряется и пункт
+ * рендерится пустым. Тогда берём `text`. `null` значит, что у токена нет
+ * ни содержимого, ни текста, и добавлять нечего.
+ */
+export function renderListChild(child: Token, state: ParseState): string | null {
+	if ("tokens" in child && child.tokens?.length) return renderInline(child.tokens, state);
+	if ("text" in child && child.text != null) return escapeLines(String(child.text));
+	return null;
+}
+
 function flattenList(token: Tokens.List, state: ParseState, level = 0): ListItem[] {
 	const items: ListItem[] = [];
 
@@ -369,10 +382,9 @@ function flattenList(token: Tokens.List, state: ParseState, level = 0): ListItem
 				nested.push(child as Tokens.List);
 			} else if (child.type === "space" || child.type === "checkbox") {
 				continue;
-			} else if ("tokens" in child && child.tokens) {
-				parts.push(renderInline(child.tokens, state));
-			} else if ("text" in child && child.text != null) {
-				parts.push(escapeLines(String(child.text)));
+			} else {
+				const part = renderListChild(child, state);
+				if (part !== null) parts.push(part);
 			}
 		}
 

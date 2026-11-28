@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Token } from "marked";
-import { parse, renderInlineToken } from "../src/core/parse.ts";
+import { parse, renderInlineToken, renderListChild } from "../src/core/parse.ts";
 
 test("пустой вход даёт пустой документ", () => {
 	assert.deepEqual(parse(""), { blocks: [], warnings: [] });
@@ -260,6 +260,23 @@ test("пустой tokens не мешает тексту нестандартн�
 test("непустой tokens нестандартного токена рендерится как вложенные токены", () => {
 	const state = { warnings: [], placeholders: [], imageTokens: [] };
 	const render = (token: unknown) => renderInlineToken(token as Token, state);
+
+	assert.equal(render({ type: "custom", text: "метка", tokens: [{ type: "text", text: "<b>", raw: "<b>" }] }), "&lt;b&gt;");
+});
+
+test("дочерний токен списка берёт text, если tokens пуст или отсутствует", () => {
+	const state = { warnings: [], placeholders: [], imageTokens: [] };
+	const render = (token: unknown) => renderListChild(token as Token, state);
+
+	assert.equal(render({ type: "custom", text: "метка", tokens: [] }), "метка");
+	assert.equal(render({ type: "text", text: "строка <b>" }), "строка &lt;b&gt;");
+	assert.equal(render({ type: "custom", tokens: [] }), null);
+	assert.equal(render({ type: "custom" }), null);
+});
+
+test("непустой tokens дочернего токена списка рендерится как вложенные токены", () => {
+	const state = { warnings: [], placeholders: [], imageTokens: [] };
+	const render = (token: unknown) => renderListChild(token as Token, state);
 
 	assert.equal(render({ type: "custom", text: "метка", tokens: [{ type: "text", text: "<b>", raw: "<b>" }] }), "&lt;b&gt;");
 });
