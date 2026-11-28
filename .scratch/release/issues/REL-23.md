@@ -1,7 +1,7 @@
 ---
 id: REL-23
 title: "Не терять текст нестандартного токена с пустым tokens"
-status: doing
+status: done
 area: release
 kind: bug
 severity: P3
@@ -9,6 +9,7 @@ milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-28
+resolution: fixed
 ---
 
 ## Проблема
@@ -33,3 +34,7 @@ updated: 2026-11-28
 
 - Типизация значения токена: REL-10.
 - Поддержка расширений marked в `parse`: отдельная задача, если понадобится.
+
+## Итог
+
+Ветка `default` у `renderInlineToken` проверяет длину: `if (generic.tokens?.length)`. Пустой `tokens` больше не перекрывает `text` и `raw`, поведение для непустого `tokens` прежнее. Тесты разделены на три случая: цепочка `text` → `raw` → пустая строка, пустой `tokens` и непустой `tokens`. Golden не менялся.
