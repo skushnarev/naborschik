@@ -1,7 +1,7 @@
 ---
 id: REL-19
 title: "Типизировать JSON в тестах без unsafe-правил"
-status: todo
+status: doing
 area: release
 kind: refactor
 severity: P3

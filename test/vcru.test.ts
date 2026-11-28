@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "../src/core/parse.ts";
 import { vcruAdapter } from "../src/platforms/vcru.ts";
+import { readCases } from "./support/json.ts";
 
 async function payload(markdown: string): Promise<string> {
 	const doc = parse(markdown);
@@ -21,12 +22,10 @@ test("payload статьи совпадает с golden", async () => {
 });
 
 test("одиночный блок отдаётся читаемым текстом", async () => {
-	const cases: Array<{ markdown: string; payload: string }> = JSON.parse(
-		readFileSync(new URL("./fixtures/vcru-single.json", import.meta.url), "utf8")
-	);
+	const cases = readCases(new URL("./fixtures/vcru-single.json", import.meta.url), "payload");
 
 	for (const item of cases) {
-		assert.equal(await payload(item.markdown), item.payload, item.markdown);
+		assert.equal(await payload(item.markdown), item.expected, item.markdown);
 	}
 });
 

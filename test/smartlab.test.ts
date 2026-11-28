@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { parse, type ParseOptions } from "../src/core/parse.ts";
 import type { Warning } from "../src/core/types.ts";
 import { smartlabAdapter } from "../src/platforms/smartlab.ts";
+import { readCases } from "./support/json.ts";
 
 async function convert(
 	markdown: string,
@@ -27,12 +28,10 @@ test("html статьи совпадает с golden", async () => {
 });
 
 test("одиночные блоки совпадают с golden", async () => {
-	const cases: Array<{ markdown: string; html: string }> = JSON.parse(
-		readFileSync(new URL("./fixtures/smartlab-single.json", import.meta.url), "utf8")
-	);
+	const cases = readCases(new URL("./fixtures/smartlab-single.json", import.meta.url), "html");
 
 	for (const item of cases) {
-		assert.equal((await convert(item.markdown)).html, item.html, item.markdown);
+		assert.equal((await convert(item.markdown)).html, item.expected, item.markdown);
 	}
 });
 

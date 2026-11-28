@@ -1,10 +1,8 @@
 import { strict as assert } from "node:assert";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { asRecord, readJson } from "./support/json.ts";
 
-const manifest: Record<string, unknown> = JSON.parse(
-	readFileSync(new URL("../manifest.json", import.meta.url), "utf8")
-);
+const manifest = asRecord(readJson(new URL("../manifest.json", import.meta.url)), "manifest.json");
 
 test("манифест сохраняет идентичность и semver", () => {
 	assert.equal(manifest.id, "naborschik");
@@ -15,9 +13,7 @@ test("манифест сохраняет идентичность и semver", (
 });
 
 test("версия манифеста совпадает с версией пакета", () => {
-	const pkg: Record<string, unknown> = JSON.parse(
-		readFileSync(new URL("../package.json", import.meta.url), "utf8")
-	);
+	const pkg = asRecord(readJson(new URL("../package.json", import.meta.url)), "package.json");
 
 	assert.equal(manifest.version, pkg.version);
 });
