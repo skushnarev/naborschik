@@ -10,6 +10,7 @@ import {
 	summarizeImages,
 	type ImageEntry
 } from "./images.ts";
+import { appendRichHtml } from "./preview.ts";
 import { sampleImageEntry } from "./sample.ts";
 
 type Tab = "blocks" | "payload";
@@ -182,7 +183,7 @@ function renderStats(
 	adapter: PlatformAdapter | null,
 	warningCount: number
 ): void {
-	statsEl.innerHTML = "";
+	statsEl.replaceChildren();
 	statsEl.appendChild(pill(blocks.length + " блоков"));
 	statsEl.appendChild(pill(text.length + " символов"));
 
@@ -243,7 +244,7 @@ function renderImages(): void {
 		imageSummaryEl.textContent = "файлы не выбраны, перетащи их на страницу";
 	}
 
-	imageChipsEl.innerHTML = "";
+	imageChipsEl.replaceChildren();
 	for (const entry of state.images) {
 		const chip = document.createElement("span");
 		chip.className = "chip" + (entry.sample ? " chip-sample" : "");
@@ -292,7 +293,7 @@ function renderImages(): void {
 		});
 	}
 
-	imageNotesEl.innerHTML = "";
+	imageNotesEl.replaceChildren();
 	for (const note of notes) {
 		const line = document.createElement("p");
 		line.className = "image-note" + (note.warn ? " warn" : "");
@@ -368,7 +369,7 @@ function renderPlatforms(): void {
 }
 
 function renderBlocks(blocks: Block[]): void {
-	blocksPanel.innerHTML = "";
+	blocksPanel.replaceChildren();
 
 	if (blocks.length === 0) {
 		const empty = document.createElement("div");
@@ -415,13 +416,13 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			return;
 		}
 		case "text":
-			container.innerHTML = block.html;
+			appendRichHtml(container, block.html);
 			return;
 		case "list": {
 			const list = document.createElement(block.ordered ? "ol" : "ul");
 			for (const item of block.items) {
 				const li = document.createElement("li");
-				li.innerHTML = item.html;
+				appendRichHtml(li, item.html);
 				list.appendChild(li);
 			}
 			container.appendChild(list);
@@ -429,7 +430,7 @@ function fillPreview(container: HTMLElement, block: Block): void {
 		}
 		case "quote": {
 			const quote = document.createElement("blockquote");
-			quote.innerHTML = block.html;
+			appendRichHtml(quote, block.html);
 			container.appendChild(quote);
 			return;
 		}
@@ -449,7 +450,7 @@ function fillPreview(container: HTMLElement, block: Block): void {
 
 			block.headers.forEach((header, index) => {
 				const th = document.createElement("th");
-				th.innerHTML = header;
+				appendRichHtml(th, header);
 				const align = block.align[index] ?? null;
 				if (align) th.style.textAlign = align;
 				headRow.appendChild(th);
@@ -464,7 +465,7 @@ function fillPreview(container: HTMLElement, block: Block): void {
 					const tr = document.createElement("tr");
 					row.forEach((cell, index) => {
 						const td = document.createElement("td");
-						td.innerHTML = cell;
+						appendRichHtml(td, cell);
 						const align = block.align[index] ?? null;
 						if (align) td.style.textAlign = align;
 						tr.appendChild(td);
