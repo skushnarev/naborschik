@@ -42,9 +42,9 @@
 - `make docs-check` - задачи плюс запрет чеклистов и статусов в доках.
 - `make core-check` - ядро, адаптеры и веб-конвертер не импортируют `obsidian`.
 - `make version-check` - версия в `package.json`, `package-lock.json` и `manifest.json` совпадает; с `ARGS="0.1.6"` ещё и с тегом.
-- `make lint` - линтер правил каталога Obsidian на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяет один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы). До REL-18 линт не входит в `make check` и может быть красным.
+- `make lint` - линтер правил каталога Obsidian на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяет один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы).
 - `make test` - Node-тесты плагина и веб-сборки.
-- `make check` - `docs-check`, проверка чистоты ядра, сверка версии, типы, тесты плагина и веб-сборки, сборка.
+- `make check` - `docs-check`, проверка чистоты ядра, сверка версии, типы, линтер, тесты плагина и веб-сборки, сборка.
 - `make golden` - пересобрать golden-фикстуры из `src/`.
 - `make public` - собрать веб-конвертер в `public/index.html`.
 - `make plugin-link VAULT=/путь/к/хранилищу` - собрать плагин и поставить симлинк на `dist/` в хранилище.
