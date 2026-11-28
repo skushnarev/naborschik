@@ -1,7 +1,8 @@
 ---
 id: REL-21
 title: "Убрать prefer-create-el в web/preview.ts"
-status: todo
+status: done
+resolution: duplicate
 area: release
 kind: refactor
 severity: P3
@@ -27,6 +28,10 @@ updated: 2026-11-28
 - `make lint` по `web/preview.ts` не показывает `prefer-create-el` либо правило отключено для файла в `eslint.config.mjs` с объяснением.
 - Предпросмотр блоков, ссылок и текста работает как раньше.
 - `make check` и `make public` зелёные.
+
+## Итог
+
+- Закрыто как duplicate: REL-06 отключил `prefer-create-el` для `web/**/*.ts`, поэтому оба места в `web/preview.ts` больше не дают предупреждения.
 
 ## Вне рамок
 
