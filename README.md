@@ -172,6 +172,8 @@ make hooks
 
 `docs-check` проверяет front matter, ссылки, циклы блокировок и запрещает чеклисты и статусные таблицы в нарративных документах. `make golden` пересобирает golden-фикстуры из `src/`: запускать после правки `article.md` или осознанного изменения выходов.
 
+Почему для проверки типов и линтера закреплён TypeScript 6, а не 7: `docs/adr/0001-typescript-6-for-eslint.md`.
+
 ## Скиллы
 
 Скиллы лежат в `.agents/skills/`, команды в `.agents/commands/`. Адаптер OpenCode это симлинк `.opencode/commands -> ../.agents/commands`, его создаёт одна команда после клонирования:

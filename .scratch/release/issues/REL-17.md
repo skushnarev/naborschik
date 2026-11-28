@@ -1,7 +1,7 @@
 ---
 id: REL-17
 title: "Закрепить TypeScript 6 ради линтера"
-status: doing
+status: done
 resolution: fixed
 area: release
 kind: chore
@@ -28,6 +28,13 @@ updated: 2026-11-28
 - `require("typescript").createProgram` доступен.
 - `make check` зелёный.
 - Решение записано в `docs/adr/0001-typescript-6-for-eslint.md` и связано с README.
+
+## Итог
+
+- `typescript` закреплён на `~6.0.2`, установился `6.0.3`.
+- `make check` зелёный: 129 тестов, типы и сборка проходят.
+- Причина, альтернативы и последствия записаны в ADR-0001, ссылка добавлена в README.
+- Версия плагина не менялась.
 
 ## Вне рамок
 
