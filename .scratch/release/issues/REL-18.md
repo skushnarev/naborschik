@@ -6,7 +6,7 @@ area: release
 kind: chore
 severity: P2
 milestone: next
-blocked_by: ["REL-16", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11"]
+blocked_by: ["REL-16", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11", "REL-19", "REL-20", "REL-21"]
 spec: .scratch/release/spec.md
 updated: 2026-11-28
 ---
