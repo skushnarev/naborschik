@@ -1,5 +1,13 @@
 # naborschik
 
+Obsidian plugin that converts a Markdown article into native blocks for vc.ru and into HTML for Dzen and Smartlab. It parses the current selection, or the whole note when nothing is selected, and copies the result for the chosen platform to the clipboard: vc.ru gets `text/plain` with blocks such as `[text:{...}]` and `[header:{...}]` (a single block is copied as readable text), Dzen and Smartlab get `text/html` with a readable `plain` fallback. The article title is not copied; paste it into the title field manually.
+
+The plugin is desktop only (Obsidian 1.5.0 or newer, `isDesktopOnly: true`) and does not upload images to the platforms. Dzen and Smartlab receive images as data URIs, vc.ru keeps the `![[...]]` embed as plain text.
+
+Install from the [latest release](https://github.com/skushnarev/naborschik/releases/latest): download `main.js` and `manifest.json`, put them into `<vault>/.obsidian/plugins/naborschik` and enable the plugin in Settings → Community plugins. Or install [BRAT](https://github.com/TfTHacker/obsidian42-brat) and add `https://github.com/skushnarev/naborschik` as a beta plugin.
+
+---
+
 Плагин для Obsidian: превращает Markdown статьи в блоки vc.ru и HTML-фрагменты для Дзена и Смартлаба. Выделение или заметка целиком разбираются один раз, выбранный адаптер площадки кладёт готовый выход в буфер.
 
 ## Установка
