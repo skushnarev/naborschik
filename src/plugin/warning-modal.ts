@@ -20,7 +20,7 @@ export class WarningModal extends Modal {
 			const item = list.createEl("li");
 			const title = group.count > 1 ? group.title + " (" + group.count + ")" : group.title;
 			item.createEl("strong", { text: title });
-			item.createEl("div", { text: group.detail });
+			item.createDiv({ text: group.detail });
 		}
 	}
 

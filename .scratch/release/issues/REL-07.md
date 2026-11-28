@@ -1,7 +1,8 @@
 ---
 id: REL-07
 title: "Разобрать предупреждение createElement в warning-modal.ts"
-status: todo
+status: done
+resolution: fixed
 area: release
 kind: bug
 severity: P2
@@ -39,3 +40,12 @@ updated: 2026-11-28
 
 - `document.createElement` в `web/main.ts`: это REL-06, у веб-конвертера нет API Obsidian.
 - `innerHTML` и статические стили: REL-04 и REL-05.
+
+## Итог
+
+- Предупреждение воспроизведено на текущем `HEAD` и на коммите ревью `ac07a41`: там в строке 23 тоже стоит `item.createEl("div", ...)`.
+- Сканер берёт строку из исходника: `make lint ARGS="src/plugin/warning-modal.ts"` передаёт eslint сам файл, `dist/main.js` и карту исходников он не читает. Бандл и sourcemap ни при чём.
+- Причина не в `document.createElement`: правило `prefer-create-el` считает устаревшей формой `createEl` с тегами, у которых есть отдельный помощник, и просит `createDiv`.
+- `src/plugin/warning-modal.ts` переведён на `item.createDiv({ text: group.detail })`. В `src/` остались только `createEl("a")`, `createEl("ul")`, `createEl("li")` и `createEl("strong")`, для них помощников нет.
+- `make lint ARGS="src/plugin/warning-modal.ts"` больше не показывает `prefer-create-el`; остался только `no-unsupported-api` на `Modal.setTitle`, это REL-20.
+- `make check` зелёный: типы, 129 тестов и сборка `dist/` проходят. Версия плагина не менялась.
