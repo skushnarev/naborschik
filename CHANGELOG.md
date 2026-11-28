@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.7](https://github.com/skushnarev/naborschik/compare/0.1.6...0.1.7) (2026-11-28)
+
+
+### Исправления
+
+* **release:** REL-09 убрать лишнее экранирование в регулярке ([34371bd](https://github.com/skushnarev/naborschik/commit/34371bd4ca9250ee556b572a267f72b0d02c8da8))
+* **release:** REL-20 согласовать Modal.setTitle с minAppVersion ([4c73219](https://github.com/skushnarev/naborschik/commit/4c732197d00ec88cfb1f4469ae53a299a68f6105))
+* **release:** REL-23 не терять текст токена с пустым tokens ([cb11599](https://github.com/skushnarev/naborschik/commit/cb115991ba6886a230d459ef0e4dbf8452c23208))
+* **release:** REL-26 не терять текст токена списка с пустым tokens ([996f210](https://github.com/skushnarev/naborschik/commit/996f210106ea63a7cd5c68d54c8c4a9dd497bd6d))
+
 ## [0.1.6](https://github.com/skushnarev/naborschik/compare/0.1.5...0.1.6) (2026-11-27)
 
 
