@@ -30,7 +30,7 @@ build: ## Собрать плагин в dist
 dev: ## Сборка плагина с watch
 	node esbuild.config.mjs
 
-check: docs-check core-check version-check typecheck test build ## Все проверки проекта
+check: docs-check core-check version-check typecheck lint test build ## Все проверки проекта
 
 golden: ## Пересобрать golden-фикстуры из `src/`
 	node bin/make-golden.mjs
