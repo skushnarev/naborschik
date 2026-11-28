@@ -1,14 +1,15 @@
 ---
 id: REL-27
 title: "Досинхронизировать список задач в спеке release"
-status: todo
+status: done
 area: release
 kind: chore
 severity: P3
 milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
-updated: 2026-11-28
+updated: 2026-11-29
+resolution: fixed
 ---
 
 ## Проблема
@@ -35,3 +36,7 @@ updated: 2026-11-28
 
 - Правки кода, тестов и golden: это задачи `REL-22`..`REL-26`.
 - Пересборка `CHANGELOG.md` и версия: это release-please.
+
+## Итог
+
+В разделе «Задачи» появились `REL-22`..`REL-27`, поясняющий абзац объясняет живые проверки и спящие ветки разбора. «Что входит» разрешает правки по линтеру и спящих веток и живые проверки, «Что не входит» оставляет вне рамок только новые возможности разбора и адаптеров. `make docs-check`, `make status ARGS="--check"` и `make check` зелёные.
