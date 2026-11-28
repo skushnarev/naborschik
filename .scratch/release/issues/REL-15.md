@@ -1,14 +1,14 @@
 ---
 id: REL-15
 title: "Выпустить 0.1.7 и повторить ревью каталога"
-status: blocked
+status: doing
 area: release
 kind: chore
 severity: P1
 milestone: next
-blocked_by: ["REL-04", "REL-05", "REL-06", "REL-07", "REL-08", "REL-09", "REL-10", "REL-11", "REL-12", "REL-13", "REL-14", "REL-18"]
+blocked_by: []
 spec: .scratch/release/spec.md
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Проблема
