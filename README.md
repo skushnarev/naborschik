@@ -2,7 +2,7 @@
 
 Obsidian plugin that converts a Markdown article into native blocks for vc.ru and into HTML for Dzen and Smartlab. It parses the current selection, or the whole note when nothing is selected, and copies the result for the chosen platform to the clipboard: vc.ru gets `text/plain` with blocks such as `[text:{...}]` and `[header:{...}]` (a single block is copied as readable text), Dzen and Smartlab get `text/html` with a readable `plain` fallback. The article title is not copied; paste it into the title field manually.
 
-The plugin is desktop only (Obsidian 1.5.0 or newer, `isDesktopOnly: true`) and does not upload images to the platforms. Dzen and Smartlab receive images as data URIs, vc.ru keeps the `![[...]]` embed as plain text.
+The plugin is desktop only (Obsidian 1.5.1 or newer, `isDesktopOnly: true`) and does not upload images to the platforms. Dzen and Smartlab receive images as data URIs, vc.ru keeps the `![[...]]` embed as plain text.
 
 Privacy: the plugin only writes the finished payload to the clipboard and never reads it, so text you copied elsewhere stays untouched. Nothing leaves your machine: there are no network requests, no telemetry and no image uploads. Image files are read from the vault locally, and the article stays in the vault and in the clipboard until you paste it yourself. The web converter works the same way: one local HTML file, no server and no requests, selected images live in the browser tab only.
 
@@ -16,7 +16,7 @@ Install from the [latest release](https://github.com/skushnarev/naborschik/relea
 
 ## Установка
 
-Плагин работает в десктопном Obsidian 1.5.0 и новее, живой прогон был на 1.15.0. Мобильной версии нет: в манифесте стоит `isDesktopOnly: true`. Картинки плагин не загружает на площадки, об этом ниже.
+Плагин работает в десктопном Obsidian 1.5.1 и новее, живой прогон был на 1.15.0. Мобильной версии нет: в манифесте стоит `isDesktopOnly: true`. Картинки плагин не загружает на площадки, об этом ниже.
 
 ### Из релиза
 

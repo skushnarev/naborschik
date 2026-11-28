@@ -8,7 +8,7 @@ test("манифест сохраняет идентичность и semver", (
 	assert.equal(manifest.id, "naborschik");
 	assert.equal(manifest.name, "Naborschik");
 	assert.match(String(manifest.version), /^\d+\.\d+\.\d+$/);
-	assert.equal(manifest.minAppVersion, "1.5.0");
+	assert.equal(manifest.minAppVersion, "1.5.1");
 	assert.equal(manifest.isDesktopOnly, true);
 });
 
