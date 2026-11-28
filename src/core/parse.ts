@@ -157,7 +157,7 @@ function preprocess(markdown: string, state: ParseState): string {
 		return image ? imagePlaceholder(image, state) : textPlaceholder(embed.raw, state);
 	});
 
-	source = source.replace(/\[\[[^\[\]]+\]\]/g, (match) => textPlaceholder(match, state));
+	source = source.replace(/\[\[[^[\]]+\]\]/g, (match) => textPlaceholder(match, state));
 
 	// Подсветка: разметку убираем, текст оставляем.
 	source = source.replace(/==([^=\n]+)==/g, "$1");

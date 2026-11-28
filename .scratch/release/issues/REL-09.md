@@ -1,13 +1,14 @@
 ---
 id: REL-09
 title: "Убрать лишнее экранирование в регулярке parse.ts"
-status: todo
+status: done
 area: release
 kind: bug
 severity: P3
 milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
+resolution: fixed
 updated: 2026-11-28
 ---
 
@@ -32,3 +33,10 @@ updated: 2026-11-28
 ## Вне рамок
 
 - Другие предупреждения `src/core/parse.ts`: REL-10.
+
+## Итог
+
+- В `src/core/parse.ts:160` регулярка вики-ссылок использует `[^[\]]` вместо `[^\[\]]`, поведение не изменилось.
+- `no-useless-escape` в строке 160 ушёл. `make lint ARGS="src/core/parse.ts"` всё ещё красный из-за `no-unsafe-assignment` в строке 332, это REL-10.
+- Тест «вики-ссылки остаются текстом и не разворачиваются» зелёный, проходят все 129 тестов.
+- `make check` зелёный, golden-фикстуры не изменились, `make golden` не понадобился.
