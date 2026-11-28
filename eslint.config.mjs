@@ -18,6 +18,9 @@ export default defineConfig([
       // Веб-конвертер работает в обычном браузере без Obsidian,
       // поэтому activeDocument здесь недоступен.
       "obsidianmd/prefer-active-doc": "off",
+      // REL-06: DOM-помощников createEl, createDiv и createSpan в браузере
+      // нет, этот код не запускается внутри Obsidian.
+      "obsidianmd/prefer-create-el": "off",
     },
   },
   {

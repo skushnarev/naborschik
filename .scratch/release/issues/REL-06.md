@@ -1,7 +1,8 @@
 ---
 id: REL-06
-title: "Заменить document.createElement в web/main.ts"
-status: todo
+title: "Принять prefer-create-el в веб-конвертере"
+status: done
+resolution: accepted
 area: release
 kind: refactor
 severity: P2
@@ -27,6 +28,19 @@ updated: 2026-11-28
 - Решение записано, предупреждение убрано или явно принято.
 - `make lint` по `web/main.ts` не показывает `prefer-create-el` для этих мест, если решили убрать предупреждение.
 - `make check` зелёный.
+
+## Решения
+
+- `document.createElement` в веб-конвертере оставлен: это обычный браузерный код, а `createEl`, `createDiv` и `createSpan` это DOM-помощники Obsidian, которых в браузере нет. `make core-check` отдельно требует, чтобы `web/` не импортировал `obsidian`.
+- Правило `obsidianmd/prefer-create-el` отключено для `web/**/*.ts` в `eslint.config.mjs` рядом с уже отключённым `prefer-active-doc`, причина записана комментарием.
+- Inline `eslint-disable` не подходит: `eslint-comments/no-restricted-disable` в конфиге плагина запрещает отключать правила `obsidianmd/*` построчно.
+- Отключение действует на весь `web/`, а не на один файл: правило неприменимо ко всему веб-конвертеру. Замечания `prefer-create-el` в `web/preview.ts` из REL-21 закрываются этим же решением.
+
+## Итог
+
+- `eslint web/main.ts web/preview.ts` больше не показывает `prefer-create-el`, остаётся только `execCommand` из REL-08.
+- `make lint` по `web/main.ts` остаётся красным до REL-08 из-за `execCommand`, это вне рамок задачи.
+- `make check` и `make public` зелёные.
 
 ## Вне рамок
 
