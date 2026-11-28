@@ -1,12 +1,12 @@
 ---
 id: REL-03
 title: "Установка из релиза, BRAT и подача в каталог Community"
-status: blocked
+status: doing
 area: release
 kind: chore
 severity: P2
 milestone: next
-blocked_by: ["human"]
+blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-28
 ---
@@ -43,7 +43,8 @@ updated: 2026-11-28
 - Ручную установку отдельно не проверяли: BRAT скачал те же артефакты из релиза.
 - Текущие требования каталога не требуют `versions.json`. Подача идёт через community.obsidian.md, не через PR в `obsidian-releases`.
 - README, `LICENSE` и спека обновлены. `manifest.json` сверен с требованиями: `id`, `name`, `description`, `author`, `minAppVersion` и `isDesktopOnly` проходят.
-- Осталось человеческое действие: вход в community.obsidian.md, привязка GitHub, добавление плагина и прохождение автоматического ревью.
+- Заявка создана в community.obsidian.md: запись в draft, ревью `Pending` на версии `0.1.6`, commit `ac07a41`. Нужно нажать `Publish` после успешного ревью и исправить замечания, если они будут.
+- `LICENSE` и новый README появились в `0160fdb`, позже коммита ревью. Перед публикацией стоит прогнать `Review branch` по default branch: `Run preview scan`.
 
 ## Вне рамок
 
