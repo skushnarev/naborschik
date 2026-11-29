@@ -50,7 +50,7 @@ gh attestation verify manifest.json -R skushnarev/naborschik
 
 Команда сверяет SHA-256 файла с аттестацией и падает, если файл собран не этим репозиторием. Аттестация создаётся только в прогоне, где release-please выпустил релиз (`release_created`), а не на каждом push в `main`. Для неё у job есть права `id-token: write` и `attestations: write`. Репозиторий публичный, поэтому подпись идёт через публичный Sigstore.
 
-Релиз появляется на `feat` и `fix`: `feat` поднимает минор, `fix` патч. `chore`, `docs`, `test`, `build` и `ci` в changelog не попадают и релиз не создают.
+Релиз появляется, когда в changelog есть хотя бы один видимый пункт: `feat`, `fix`, `perf`, `revert` или breaking change. `feat` поднимает минор, `fix` патч, breaking change мажор. `chore`, `docs`, `test`, `build`, `ci` и `refactor` в changelog не попадают, поэтому сами по себе релиз не создают.
 
 Чтобы release PR запускал проверки, добавьте личный токен GitHub с точечными правами `contents: write`, `pull-requests: write` и `issues: write` в секрет `RELEASE_PLEASE_TOKEN`. Без него workflow работает на `GITHUB_TOKEN`, но PR, созданный этим токеном, не запускает другие workflow. Если PAT нет, включите в Settings → Actions → General пункт Allow GitHub Actions to create and approve pull requests: release PR будет создаваться, но без проверок.
 
