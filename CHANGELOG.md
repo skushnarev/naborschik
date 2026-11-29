@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/skushnarev/naborschik/compare/0.1.7...0.1.8) (2026-11-29)
+
+
+### Исправления
+
+* **plugin:** [#112](https://github.com/skushnarev/naborschik/issues/112) добавить иконку группы подменю ([0229952](https://github.com/skushnarev/naborschik/commit/0229952e47477cb7c53cd5ef82cabcdf0233e626))
+
 ## [0.1.7](https://github.com/skushnarev/naborschik/compare/0.1.6...0.1.7) (2026-11-28)
 
 
