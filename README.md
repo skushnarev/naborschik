@@ -1,100 +1,92 @@
 # naborschik
 
+Read this in [Russian](README.ru.md).
+
 Obsidian plugin that converts a Markdown article into native blocks for vc.ru and into HTML for Dzen and Smartlab. It parses the current selection, or the whole note when nothing is selected, and copies the result for the chosen platform to the clipboard: vc.ru gets `text/plain` with blocks such as `[text:{...}]` and `[header:{...}]` (a single block is copied as readable text), Dzen and Smartlab get `text/html` with a readable `plain` fallback. The article title is not copied; paste it into the title field manually.
 
 The plugin is desktop only (Obsidian 1.5.1 or newer, `isDesktopOnly: true`) and does not upload images to the platforms. Dzen and Smartlab receive images as data URIs, vc.ru keeps the `![[...]]` embed as plain text.
 
-Privacy: the plugin only writes the finished payload to the clipboard and never reads it, so text you copied elsewhere stays untouched. Nothing leaves your machine: there are no network requests, no telemetry and no image uploads. Image files are read from the vault locally, and the article stays in the vault and in the clipboard until you paste it yourself. The web converter works the same way: one local HTML file, no server and no requests, selected images live in the browser tab only.
+## Installation
 
-Install from the [latest release](https://github.com/skushnarev/naborschik/releases/latest): download `main.js` and `manifest.json`, put them into `<vault>/.obsidian/plugins/naborschik` and enable the plugin in Settings → Community plugins. Or install [BRAT](https://github.com/TfTHacker/obsidian42-brat) and add `https://github.com/skushnarev/naborschik` as a beta plugin.
+The plugin runs in desktop Obsidian 1.5.1 and newer, the live run was on 1.15.0. There is no mobile build: the manifest sets `isDesktopOnly: true`. Images are not uploaded to the platforms, see below.
 
-`main.js` and `manifest.json` in each release carry GitHub build provenance attestations. After downloading them, run `gh attestation verify main.js -R skushnarev/naborschik` and the same command for `manifest.json` to confirm the files were built by this repository's release workflow.
+### From a release
 
----
+1. Open the [latest release](https://github.com/skushnarev/naborschik/releases/latest).
+2. Download `main.js` and `manifest.json`.
+3. Put both files into `<vault>/.obsidian/plugins/naborschik`. Create the folder if it does not exist.
+4. In Obsidian open Settings, then Community plugins, turn off Restricted mode and enable `Naborschik`.
 
-Плагин для Obsidian: превращает Markdown статьи в блоки vc.ru и HTML-фрагменты для Дзена и Смартлаба. Выделение или заметка целиком разбираются один раз, выбранный адаптер площадки кладёт готовый выход в буфер.
+### With BRAT
 
-## Установка
+1. Install [BRAT](https://github.com/TfTHacker/obsidian42-brat) from Community plugins and enable it.
+2. Run `BRAT: Add a beta plugin for testing` from the command palette.
+3. Paste `https://github.com/skushnarev/naborschik` and pick a version.
+4. Enable `Naborschik` in the plugin list.
 
-Плагин работает в десктопном Obsidian 1.5.1 и новее, живой прогон был на 1.15.0. Мобильной версии нет: в манифесте стоит `isDesktopOnly: true`. Картинки плагин не загружает на площадки, об этом ниже.
+BRAT downloads the same `main.js` and `manifest.json` from the GitHub Release and can update the plugin. The plugin is not in the Community catalog yet: it is being prepared for submission.
 
-### Из релиза
-
-1. Откройте [последний релиз](https://github.com/skushnarev/naborschik/releases/latest).
-2. Скачайте `main.js` и `manifest.json`.
-3. Положите оба файла в `<хранилище>/.obsidian/plugins/naborschik`. Папку создайте, если её нет.
-4. В Obsidian откройте Settings, затем Community plugins, выключите Restricted mode и включите `Naborschik`.
-
-### Через BRAT
-
-1. Установите [BRAT](https://github.com/TfTHacker/obsidian42-brat) из каталога Community plugins и включите его.
-2. В command palette выполните `BRAT: Add a beta plugin for testing`.
-3. Вставьте `https://github.com/skushnarev/naborschik` и выберите версию.
-4. Включите `Naborschik` в списке плагинов.
-
-BRAT скачивает те же `main.js` и `manifest.json` из GitHub Release и умеет обновлять плагин. В каталоге Community плагина пока нет: он готовится к подаче.
-
-### Из исходников
+### From source
 
 ```bash
 npm install
-make plugin-link VAULT=/путь/к/хранилищу
+make plugin-link VAULT=/path/to/vault
 ```
 
-Цель собирает плагин в `dist/` и ставит симлинк `<хранилище>/.obsidian/plugins/naborschik` на эту папку. Дальше в Obsidian включить сторонние плагины и `naborschik`. После правок выполнить `make build` или держать `make dev`, потом перезагрузить плагин или нажать `Cmd+R`.
+The target builds the plugin into `dist/` and symlinks `<vault>/.obsidian/plugins/naborschik` to that folder. Then enable community plugins and `naborschik` in Obsidian. After edits run `make build` or keep `make dev` running, then reload the plugin or press `Cmd+R`.
 
-Команды `Копировать для vc.ru`, `Копировать для Дзена` и `Копировать для Смартлаба` есть в палитре, а в меню редактора они собраны в подменю. Если Obsidian не умеет подменю, вместо него появляются плоские пункты. Выделение важнее заметки целиком: пустое выделение берёт весь файл. Frontmatter и H1 отбрасываются, заголовок статьи вставляется в поле заголовка вручную.
+The commands `Копировать для vc.ru`, `Копировать для Дзена` and `Копировать для Смартлаба` are in the command palette, and in the editor menu they are grouped into a submenu. If Obsidian cannot do submenus, flat items appear instead. A selection wins over the whole note: an empty selection takes the whole file. Frontmatter and H1 are dropped, the article title is pasted into the title field by hand.
 
-## Релиз
+## Release
 
-Версию, `CHANGELOG.md`, тег и GitHub Release ведёт release-please. Он собирает изменения из Conventional Commits, открывает release PR с новой версией в `package.json`, `package-lock.json` и `manifest.json`, а после merge ставит тег без префикса `v` и создаёт релиз. `make version-check` сверяет версию в трёх файлах, а с `ARGS="0.1.6"` ещё и с тегом. Проверка входит в `make check`.
+release-please owns the version, `CHANGELOG.md`, the tag and the GitHub Release. It collects changes from Conventional Commits, opens a release PR with the new version in `package.json`, `package-lock.json` and `manifest.json`, and after the merge pushes a tag without the `v` prefix and creates the release. `make version-check` compares the version across the three files, and with `ARGS="0.1.6"` also against the tag. The check is part of `make check`.
 
-Ручной бамп больше не нужен: версия меняется только в release PR. Настройка лежит в `release-please-config.json` и `.release-please-manifest.json`. После релиза workflow `.github/workflows/release.yml` собирает `dist/`, прогоняет `make check` и прикладывает к релизу `main.js` и `manifest.json`, а `styles.css`, если он есть в сборке. `dist/` не коммитится.
+A manual bump is no longer needed: the version changes only in the release PR. The setup lives in `release-please-config.json` and `.release-please-manifest.json`. After a release the workflow `.github/workflows/release.yml` builds `dist/`, runs `make check` and attaches `main.js` and `manifest.json` to the release, plus `styles.css` if the build has one. `dist/` is not committed.
 
-Релизные файлы получают GitHub artifact attestations: workflow подписывает `main.js` и `manifest.json` через Sigstore и привязывает их к репозиторию, коммиту и workflow. Проверить скачанный файл можно через GitHub CLI: нужен установленный `gh` и вход через `gh auth login`.
+Release files carry GitHub artifact attestations: the workflow signs `main.js` and `manifest.json` through Sigstore and binds them to the repository, the commit and the workflow. To verify a downloaded file, use GitHub CLI: `gh` must be installed and logged in through `gh auth login`.
 
 ```bash
 gh attestation verify main.js -R skushnarev/naborschik
 gh attestation verify manifest.json -R skushnarev/naborschik
 ```
 
-Команда сверяет SHA-256 файла с аттестацией и падает, если файл собран не этим репозиторием. Аттестация создаётся только в прогоне, где release-please выпустил релиз (`release_created`), а не на каждом push в `main`. Для неё у job есть права `id-token: write` и `attestations: write`. Репозиторий публичный, поэтому подпись идёт через публичный Sigstore.
+The command compares the SHA-256 of the file with the attestation and fails if the file was not built by this repository. The attestation is created only in the run where release-please shipped a release (`release_created`), not on every push to `main`. The job holds `id-token: write` and `attestations: write` for it. The repository is public, so signing goes through public Sigstore.
 
-Релиз появляется на `feat` и `fix`: `feat` поднимает минор, `fix` патч. `chore`, `docs`, `test`, `build` и `ci` в changelog не попадают и релиз не создают.
+A release appears on `feat` and `fix`: `feat` bumps the minor version, `fix` the patch. `chore`, `docs`, `test`, `build` and `ci` do not reach the changelog and do not create a release.
 
-Чтобы release PR запускал проверки, добавьте личный токен GitHub с точечными правами `contents: write`, `pull-requests: write` и `issues: write` в секрет `RELEASE_PLEASE_TOKEN`. Без него workflow работает на `GITHUB_TOKEN`, но PR, созданный этим токеном, не запускает другие workflow. Если PAT нет, включите в Settings → Actions → General пункт Allow GitHub Actions to create and approve pull requests: release PR будет создаваться, но без проверок.
+To let the release PR run checks, add a personal GitHub token with the scoped rights `contents: write`, `pull-requests: write` and `issues: write` to the `RELEASE_PLEASE_TOKEN` secret. Without it the workflow runs on `GITHUB_TOKEN`, but a PR created by that token does not trigger other workflows. Without a PAT, enable Allow GitHub Actions to create and approve pull requests in Settings → Actions → General: the release PR is created, but without checks.
 
-Проверочный workflow `.github/workflows/ci.yml` гоняет `npm ci` и `make check` на push в `main` и на pull request. Если Actions в репозитории выключены, включите их в Settings → Actions → General. Права по умолчанию можно оставить read-only: релизные job сами просят нужные права. Репозиторий должен быть публичным, иначе релиз не скачать без авторизации. Тег создаёт release-please, вручную его пушить не нужно.
+The check workflow `.github/workflows/ci.yml` runs `npm ci` and `make check` on push to `main` and on pull requests. If Actions are off in the repository, enable them in Settings → Actions → General. Default permissions can stay read-only: release jobs ask for what they need. The repository must be public, otherwise the release cannot be downloaded without authorization. release-please creates the tag, there is no need to push it by hand.
 
-Установка из релиза и через BRAT описана в разделе «Установка». Заявка в каталог Community готовится по требованиям community.obsidian.md.
+Installation from a release and through BRAT is described in Installation. The Community catalog submission follows the requirements of community.obsidian.md.
 
-## Три выхода
+## Three outputs
 
-| Площадка | Формат буфера | Что получается |
+| Platform | Clipboard format | Result |
 |---|---|---|
-| vc.ru | `text/plain` | Блоки `[text:{...}]`, `[header:{...}]`, `[list:{...}]`, `[quote:{...}]`, `[code:{...}]`, `[delimiter:{...}]` через пустую строку. Одиночный блок уходит читаемым текстом. |
-| Дзен | `text/html` и `plain` | H2 и H3 как есть, код цитатой, таблица списком пар, разделитель абзацем. |
-| Смартлаб | `text/html` и `plain` | H2 как h3, H3 как h4, код в `pre` без `code`, таблица таблицей. |
+| vc.ru | `text/plain` | Blocks `[text:{...}]`, `[header:{...}]`, `[list:{...}]`, `[quote:{...}]`, `[code:{...}]`, `[delimiter:{...}]` separated by a blank line. A single block goes out as readable text. |
+| Dzen | `text/html` and `plain` | H2 and H3 as is, code as a quote, a table as a list of pairs, a delimiter as a paragraph. |
+| Smartlab | `text/html` and `plain` | H2 as h3, H3 as h4, code in `pre` without `code`, a table as a table. |
 
-У HTML-выходов `plain` остаётся читаемым текстом без тегов: он нужен, если rich-вставка недоступна. Картинки не загружаются на площадки, но читаются из хранилища: Дзен и Смартлаб получают `img` с data URI и шириной, vc.ru получает строку `![[...]]` текстом, замена ручная. Ненайденный файл оставляет текст и даёт предупреждение. Пустая заметка не затирает буфер и даёт уведомление `Нечего копировать`. Успешное копирование показывает число символов и предупреждений, первая причина и ссылка `Подробнее` объясняют, что править. Подробности предупреждений по-прежнему идут в консоль.
+In the HTML outputs `plain` stays readable text without tags: it is needed when rich paste is unavailable. Images are not uploaded to the platforms but are read from the vault: Dzen and Smartlab get an `img` with a data URI and width, vc.ru gets the `![[...]]` line as text, replaced by hand. A missing file keeps the text and raises a warning. An empty note does not overwrite the clipboard and shows the notice `Нечего копировать`. A successful copy shows the number of characters and warnings, the first reason and the `Подробнее` link explain what to fix. Warning details still go to the console.
 
-## Приватность
+## Privacy
 
-Плагин только пишет готовый payload в буфер и никогда его не читает: то, что вы скопировали в другом приложении, остаётся нетронутым. Данные не уходят в сеть: нет внешних запросов, телеметрии и загрузки картинок на площадки. Файлы картинок читаются из хранилища локально, Дзен и Смартлаб получают `img` с data URI, vc.ru получает вставку `![[...]]` текстом. Текст статьи остаётся в хранилище и в буфере, дальше его переносите вы сами.
+The plugin only writes the finished payload to the clipboard and never reads it, so what you copied in another app stays untouched. Data does not leave your machine: no network requests, no telemetry, no image uploads to the platforms. Image files are read from the vault locally, Dzen and Smartlab get an `img` with a data URI, vc.ru gets the `![[...]]` embed as text. The article text stays in the vault and in the clipboard; moving it further is up to you.
 
-Веб-версия устроена так же: локальный `public/index.html` без сервера и запросов в сеть, выбранные картинки живут только в памяти вкладки.
+The web version works the same way: a local `public/index.html` with no server and no network requests, and selected images live only in the memory of the tab.
 
-## Веб-версия конвертера
+## Web converter
 
 ```bash
 make public
 ```
 
-Собирает `public/index.html`: один самодостаточный файл со встроенными стилями и скриптами. Он открывается двойным кликом, без Obsidian, сервера и запросов в сеть. Внутри те же `parse` и `PLATFORMS`, что в плагине: поле Markdown, три площадки, предпросмотр блоков, payload и копирование. Заголовок статьи в буфер не входит. Картинки выбираются кнопками «Добавить картинки» и «Папка» или перетаскиванием на страницу: файлы читаются в память и сопоставляются с `![[...]]` по пути и уникальному имени. Дзен и Смартлаб получают `img` с data URI, vc.ru оставляет строку текстом. Одинаковые имена дают предупреждение и не подставляются, ненайденные вставки остаются текстом. После перезагрузки файлы выбираются заново: Markdown тоже не сохраняется. Собранный `public/` не коммитится, в репозитории только исходники `web/`. Хостинг и деплой это `WEB-03`.
+Builds `public/index.html`: one self-contained file with styles and scripts inlined. It opens with a double click, without Obsidian, a server or network requests. Inside are the same `parse` and `PLATFORMS` as in the plugin: a Markdown field, three platforms, a block preview, the payload and copy. The article title is not part of the payload. Images are picked with the `Добавить картинки` and `Папка` buttons or by dropping them onto the page: files are read into memory and matched to `![[...]]` by path and by unique name. Dzen and Smartlab get an `img` with a data URI, vc.ru keeps the line as text. Duplicate names raise a warning and are not substituted, missing embeds stay text. After a reload the files must be picked again: Markdown is not saved either. The built `public/` is not committed, the repository holds only the `web/` sources. Hosting and deploy is `WEB-03`.
 
-## Контракт адаптера
+## Adapter contract
 
-Разбор и адаптеры не импортируют Obsidian, поэтому проверяются в Node. Граница проходит по двум швам: `parse` превращает Markdown в `Document`, `convert` адаптера превращает документ в `ClipboardPayload`.
+Parsing and the adapters do not import Obsidian, so they are tested in Node. The boundary runs along two seams: `parse` turns Markdown into a `Document`, an adapter's `convert` turns the document into a `ClipboardPayload`.
 
 ```ts
 interface PlatformAdapter {
@@ -106,73 +98,73 @@ interface PlatformAdapter {
 }
 ```
 
-Источник истины по типам: `src/core/types.ts`. Здесь показана только граница адаптера, `Document`, `ClipboardPayload`, `ConvertContext`, `Warning` и `ImageResolver` описаны там же.
+The source of truth for types is `src/core/types.ts`. Only the adapter boundary is shown here; `Document`, `ClipboardPayload`, `ConvertContext`, `Warning` and `ImageResolver` are described there.
 
-- `plain` обязателен и это то, что реально попадает в `text/plain`: tool-блоки у vc.ru или читаемый текст без тегов у Дзена и Смартлаба. `html` заполняется только у площадок, которые принимают разметку.
-- `forWhom` это форма для фразы `Копировать для ...` и уведомления, `title` и `icon` идут в меню.
-- `convert` асинхронный: загрузка картинок на площадку останется асинхронной. Чтение файлов из хранилища делает обвязка до разбора, поэтому `parse` синхронный.
-- Деградации и неразрешённые картинки пишутся в `ctx.warnings`. Пустой результат это не предупреждение: обвязка проверяет документ до конвертации.
-- `Block` описан в `src/core/types.ts`. Новый тип блока обязателен во всех адаптерах, иначе тест инвариантов упадёт.
+- `plain` is required and is what actually lands in `text/plain`: tool blocks for vc.ru or readable text without tags for Dzen and Smartlab. `html` is filled only for platforms that accept markup.
+- `forWhom` is the form for the phrase `Копировать для ...` and for the notice, `title` and `icon` go to the menu.
+- `convert` is async: uploading images to a platform will stay async. Reading files from the vault is done by the wrapper before parsing, so `parse` is synchronous.
+- Degradations and unresolved images go to `ctx.warnings`. An empty result is not a warning: the wrapper checks the document before converting.
+- `Block` is described in `src/core/types.ts`. A new block type is mandatory in every adapter, otherwise the invariant test fails.
 
-## Как добавить площадку
+## Adding a platform
 
-1. Создать `src/platforms/<id>.ts` и экспортировать объект `PlatformAdapter`.
-2. Добавить адаптер в упорядоченный реестр `PLATFORMS` в `src/platforms/index.ts`. Меню и палитра строятся из него, отдельная регистрация не нужна.
-3. Создать `test/<id>.test.ts` с golden-выходом и прогнать документ со всеми типами блоков через новый адаптер. Фикстуры площадки соберёт `make golden`: генератор берёт площадки из `PLATFORMS`.
-4. Добавить id площадки в список ожидаемых в `test/platforms.test.ts`: этот тест фиксирует порядок меню и падает на новой площадке.
-5. Добавить подсказку для площадки в `hintFor` в `web/main.ts`, если она нужна. Список площадок веб-конвертер берёт из `PLATFORMS` сам.
-6. Выполнить `make check`. Разбор и реестр не меняются, регистрация живёт в реестре и тесте реестра.
+1. Create `src/platforms/<id>.ts` and export a `PlatformAdapter` object.
+2. Add the adapter to the ordered `PLATFORMS` registry in `src/platforms/index.ts`. The menu and the palette are built from it, no separate registration is needed.
+3. Create `test/<id>.test.ts` with a golden output and run a document with all block types through the new adapter. `make golden` builds the platform fixtures: the generator takes platforms from `PLATFORMS`.
+4. Add the platform id to the expected list in `test/platforms.test.ts`: this test pins the menu order and fails on a new platform.
+5. Add a hint for the platform in `hintFor` in `web/main.ts` if one is needed. The web converter takes the platform list from `PLATFORMS` itself.
+6. Run `make check`. Parsing and the registry do not change, registration lives in the registry and the registry test.
 
-## Раскладка
+## Layout
 
 ```text
 src/
-  main.ts                 плагин: загрузка, команды, событие меню
-  plugin/menu.ts          подменю и плоский откат
-  plugin/clipboard.ts     запись payload в буфер
-  plugin/images.ts        чтение картинок из хранилища
-  plugin/warning-summary.ts  короткая причина и группы предупреждений
-  plugin/warning-modal.ts    модалка с подробностями предупреждений
-  plugin/obsidian.d.ts    типы недокументированного API
+  main.ts                 plugin: load, commands, menu event
+  plugin/menu.ts          submenu and flat fallback
+  plugin/clipboard.ts     writing the payload to the clipboard
+  plugin/images.ts        reading images from the vault
+  plugin/warning-summary.ts  short reason and warning groups
+  plugin/warning-modal.ts    modal with warning details
+  plugin/obsidian.d.ts    types of the undocumented API
   core/types.ts           Document, Block, ClipboardPayload, Warning
-  core/parse.ts           Markdown в Document
-  core/images.ts          цели вставок, data URI и ширина картинки
-  core/image-size.ts      ширина по байтам png, gif, jpeg, webp и bmp
-  core/html.ts            экранирование и снятие тегов
-  core/lang.ts            определение языка блока кода
-  platforms/index.ts      упорядоченный реестр площадок
-  platforms/vcru.ts       Document в tool-блоки
-  platforms/dzen.ts       Document в HTML для Дзена
-  platforms/smartlab.ts   Document в HTML для Смартлаба
-  platforms/shared/       общие рендеры списка, картинки и читаемого plain
+  core/parse.ts           Markdown to Document
+  core/images.ts          embed targets, data URIs and image width
+  core/image-size.ts      width from png, gif, jpeg, webp and bmp bytes
+  core/html.ts            escaping and tag stripping
+  core/lang.ts            code block language detection
+  platforms/index.ts      ordered platform registry
+  platforms/vcru.ts       Document to tool blocks
+  platforms/dzen.ts       Document to HTML for Dzen
+  platforms/smartlab.ts   Document to HTML for Smartlab
+  platforms/shared/       shared renders of lists, images and readable plain
 web/
-  index.html              шаблон страницы, стили и скрипт встраиваются при сборке
-  styles.css              стили веб-конвертера
-  main.ts                 интерфейс: ввод, картинки, площадки, блоки, payload, копирование
-  convert.ts              связка parse и PLATFORMS для браузера
-  images.ts               матчер выбранных картинок: путь, имя, неоднозначность
-  sample.ts               встроенная star.png для режима примера
+  index.html              page template, styles and script are inlined on build
+  styles.css              web converter styles
+  main.ts                 UI: input, images, platforms, blocks, payload, copy
+  convert.ts              parse and PLATFORMS wired for the browser
+  images.ts               matcher of selected images: path, name, ambiguity
+  sample.ts               embedded star.png for the sample mode
 test/
-  fixtures/               входные статьи и golden-выходы
-dist/                     main.js, manifest.json и styles.css, если он есть; в .gitignore
-manifest.json             источник, копируется в dist
-LICENSE                   текст лицензии MIT
-release-please-config.json      настройка версии, changelog и тега
-.release-please-manifest.json   последняя версия для release-please
-CHANGELOG.md                    история релизов, ведёт release-please
+  fixtures/               input articles and golden outputs
+dist/                     main.js, manifest.json and styles.css if present; gitignored
+manifest.json             source, copied into dist
+LICENSE                   MIT license text
+release-please-config.json      version, changelog and tag setup
+.release-please-manifest.json   last version for release-please
+CHANGELOG.md                    release history, maintained by release-please
 ```
 
-Остальное в репозитории:
+The rest of the repository:
 
-- `docs/` - процессы, решения и правило недокументированного API.
-- `.scratch/` - спеки и задачи эпиков.
-- `bin/` - проверки задач, документации, чистоты ядра, версии, сборка golden и веб-конвертера.
-- `.github/workflows/` - CI и релиз в GitHub Actions.
-- `.agents/` - скиллы и слэш-команды.
+- `docs/` - processes, decisions and the undocumented API rule.
+- `.scratch/` - specs and epic tasks.
+- `bin/` - task, documentation, core purity and version checks, golden and web builds.
+- `.github/workflows/` - CI and release in GitHub Actions.
+- `.agents/` - skills and slash commands.
 
-## Задачи
+## Tasks
 
-Задачи и спеки это markdown-файлы в `.scratch/`. Одна фича или эпик - одна директория, спека в `spec.md`, задачи в `issues/`. Статус хранится во front matter задачи, а не в тексте документа.
+Tasks and specs are markdown files in `.scratch/`. One feature or epic is one directory, the spec is `spec.md`, tasks are in `issues/`. Status lives in the task front matter, not in the document text.
 
 ```bash
 make status
@@ -181,9 +173,9 @@ make status ARGS="--area vc-converter"
 make status ARGS="--check"
 ```
 
-Правила и формат: `docs/agents/issue-tracker.md`.
+Rules and format: `docs/agents/issue-tracker.md`.
 
-## Проверки
+## Checks
 
 ```bash
 npm install
@@ -196,22 +188,22 @@ make check
 make hooks
 ```
 
-`make test` гоняет тесты плагина и веб-сборки. `make core-check` проверяет, что ядро, адаптеры и веб-конвертер не импортируют Obsidian. `make version-check` сверяет версию в `package.json`, `package-lock.json` и `manifest.json`. `make lint` запускает recommended-набор `eslint-plugin-obsidianmd` на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяется один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы). `make check` собирает всё вместе: документацию, чистоту ядра, версию, типы, линтер, тесты и сборку. `make hooks` ставит pre-commit с `make check`.
+`make test` runs the plugin and web build tests. `make core-check` verifies that the core, the adapters and the web converter do not import Obsidian. `make version-check` compares the version in `package.json`, `package-lock.json` and `manifest.json`. `make lint` runs the recommended `eslint-plugin-obsidianmd` set on `src/`, `web/`, `test/` and the root `package.json`, `manifest.json`, `LICENSE`; with `ARGS="src/core/parse.ts"` it checks a single file. It runs with `--max-warnings 0`, so warnings fail the target too. In `web/` the `prefer-active-doc` rule is off (no Obsidian there), in tests `no-floating-promises` (`node:test` awaits promises itself). `make check` runs everything together: documentation, core purity, version, types, linter, tests and build. `make hooks` installs a pre-commit hook with `make check`.
 
-`docs-check` проверяет front matter, ссылки, циклы блокировок и запрещает чеклисты и статусные таблицы в нарративных документах. `make golden` пересобирает golden-фикстуры из `src/`: запускать после правки `article.md` или осознанного изменения выходов.
+`docs-check` validates front matter, links and blocking cycles, and forbids checklists and status tables in narrative documents. `make golden` rebuilds golden fixtures from `src/`: run it after editing `article.md` or a deliberate change of outputs.
 
-Почему для проверки типов и линтера закреплён TypeScript 6, а не 7: `docs/adr/0001-typescript-6-for-eslint.md`.
+Why TypeScript 6 is pinned for type checking and the linter instead of 7: `docs/adr/0001-typescript-6-for-eslint.md`.
 
-## Скиллы
+## Skills
 
-Скиллы лежат в `.agents/skills/`, команды в `.agents/commands/`. Адаптер OpenCode это симлинк `.opencode/commands -> ../.agents/commands`, его создаёт одна команда после клонирования:
+Skills live in `.agents/skills/`, commands in `.agents/commands/`. OpenCode reads the commands through the symlink `.opencode/commands -> ../.agents/commands`, created by one command after cloning:
 
 ```bash
 make agents
 ```
 
-Источник и порядок обновления: `docs/skills/ADOPTION.md`.
+Source and update order: `docs/skills/ADOPTION.md`.
 
-## Лицензия
+## License
 
-MIT. Полный текст в `LICENSE`.
+MIT. Full text in `LICENSE`.

@@ -57,7 +57,7 @@ console.log(`Документация в порядке: ${narrativeFiles().leng
 function narrativeFiles() {
   const files = [];
 
-  for (const name of ["README.md", "PLAN.md", "AGENTS.md", "GLOSSARY.md"]) {
+  for (const name of ["README.md", "README.ru.md", "PLAN.md", "AGENTS.md", "GLOSSARY.md"]) {
     if (existsSync(join(root, name))) files.push(name);
   }
 
