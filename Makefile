@@ -1,4 +1,4 @@
-.PHONY: status tasks tasks-check docs-check core-check version-check typecheck lint test check build dev golden public hooks agents plugin-link help
+.PHONY: status tasks tasks-check docs-check core-check version-check typecheck lint test check build dev dev-link golden public hooks agents help
 
 help: ## Показать цели
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -58,11 +58,13 @@ agents: ## Обновить симлинк команд OpenCode
 	@ln -sfn ../.agents/commands .opencode/commands
 	@echo "Команды OpenCode: .opencode/commands -> .agents/commands"
 
-plugin-link: ## Поставить плагин в хранилище симлинком (VAULT=/путь/к/хранилищу)
-	@test -n "$(VAULT)" || { echo "Укажите хранилище: make plugin-link VAULT=/путь/к/хранилищу"; exit 1; }
-	@test -d "$(VAULT)" || { echo "Нет такого хранилища: $(VAULT)"; exit 1; }
+dev-link: ## Поставить naborschik-dev в хранилище (VAULT=/путь/к/хранилищу)
 	@test -d "$(VAULT)/.obsidian" || { echo "Похоже, это не хранилище Obsidian: $(VAULT)"; exit 1; }
 	@$(MAKE) --no-print-directory build
+	@node bin/dev-manifest.mjs
+	@ln -sfn ../main.js dist/dev/main.js
 	@mkdir -p "$(VAULT)/.obsidian/plugins"
-	@ln -sfn "$(CURDIR)/dist" "$(VAULT)/.obsidian/plugins/naborschik"
-	@echo "Плагин: $(VAULT)/.obsidian/plugins/naborschik -> dist"
+	@test ! -d "$(VAULT)/.obsidian/plugins/naborschik-dev" || test -L "$(VAULT)/.obsidian/plugins/naborschik-dev" || { echo "Уберите настоящую папку naborschik-dev вручную."; exit 1; }
+	@rm -f "$(VAULT)/.obsidian/plugins/naborschik-dev"
+	@ln -s "$(CURDIR)/dist/dev" "$(VAULT)/.obsidian/plugins/naborschik-dev"
+	@echo "Dev-плагин: $(VAULT)/.obsidian/plugins/naborschik-dev -> dist/dev"
