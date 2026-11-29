@@ -1,7 +1,7 @@
 ---
 id: REL-31
 title: "Согласовать инвариант про web/ с правилом релиза"
-status: todo
+status: doing
 area: release
 kind: docs
 severity: P3
