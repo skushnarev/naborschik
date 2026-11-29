@@ -33,7 +33,8 @@
 | Тег релиза       | Метка коммита вида `0.1.5` без префикса `v`, совпадающая с версией плагина  | Не версия плагина                |
 | Релиз            | Опубликованная на GitHub версия плагина с тегом и артефактами               | Не коммит и не тег               |
 | Артефакт релиза  | Файлы `main.js` и `manifest.json`, приложенные к релизу; `styles.css`, если он есть в сборке | Не исходники в `dist/`           |
-| Установка из релиза | Ручное копирование `main.js` и `manifest.json` из GitHub Release в `<хранилище>/.obsidian/plugins/naborschik` | Не dev-симлинк на `dist/`        |
+| Установка из релиза | Ручное копирование `main.js` и `manifest.json` из GitHub Release в `<хранилище>/.obsidian/plugins/naborschik` | Не dev-плагин `naborschik-dev`   |
+| Dev-плагин       | Симлинк на сгенерированную папку `dist/dev/` с манифестом `naborschik-dev` и `main.js` из `dist/` | Не установка из релиза и не каталог |
 | Каталог Community | Официальный каталог плагинов Obsidian на community.obsidian.md; установка изнутри Obsidian | Не GitHub Release и не BRAT      |
 | BRAT             | Сторонний плагин для установки и обновления бета-версий из GitHub            | Не каталог Community             |
 | Эпик             | Issue с метками `epic` и `epic:<feature>`, подзадачами и спекой в `.scratch/<эпик>/spec.md` | Не задача                        |

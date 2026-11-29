@@ -8,6 +8,11 @@
 
 Плагин работает в десктопном Obsidian 1.5.1 и новее, живой прогон был на 1.15.0. Мобильной версии нет: в манифесте стоит `isDesktopOnly: true`. Картинки плагин не загружает на площадки, об этом ниже.
 
+### Из каталога Community
+
+1. Откройте Settings, затем Community plugins, выключите Restricted mode.
+2. Найдите `Naborschik` в Browse, нажмите Install, затем Enable.
+
 ### Из релиза
 
 1. Откройте [последний релиз](https://github.com/skushnarev/naborschik/releases/latest).
@@ -22,16 +27,18 @@
 3. Вставьте `https://github.com/skushnarev/naborschik` и выберите версию.
 4. Включите `Naborschik` в списке плагинов.
 
-BRAT скачивает те же `main.js` и `manifest.json` из GitHub Release и умеет обновлять плагин. В каталоге Community плагина пока нет: он готовится к подаче.
+BRAT скачивает те же `main.js` и `manifest.json` из GitHub Release и умеет обновлять плагин. Плагин уже есть в каталоге Community, BRAT остаётся для установки напрямую из GitHub, мимо каталога.
 
 ### Из исходников
 
 ```bash
 npm install
-make plugin-link VAULT=/путь/к/хранилищу
+make dev-link VAULT=/путь/к/хранилищу
 ```
 
-Цель собирает плагин в `dist/` и ставит симлинк `<хранилище>/.obsidian/plugins/naborschik` на эту папку. Дальше в Obsidian включить сторонние плагины и `naborschik`. После правок выполнить `make build` или держать `make dev`, потом перезагрузить плагин или нажать `Cmd+R`.
+Цель собирает плагин в `dist/`, генерирует `dist/dev/manifest.json` из корневого манифеста и ставит в `<хранилище>/.obsidian/plugins/naborschik-dev` симлинк на `dist/dev/`. В сгенерированном манифесте отличаются только `id` (`naborschik-dev`) и `name` (`Naborschik Dev`), а `main.js` это симлинк на `../main.js`. Сборка одна, отдельный dev-билд не нужен: Obsidian различает плагины по id из манифеста. Установка `Naborschik` из каталога остаётся на месте. Включайте один из двух: если включены оба, в меню и палитре будут дубли команд.
+
+Если в хранилище остался старый симлинк `.obsidian/plugins/naborschik` на `dist/`, удалите его вручную: он перекрывает установку из каталога. Дальше в Obsidian включите сторонние плагины и `Naborschik Dev`. После правок выполните `make build` или держите `make dev`, потом перезагрузите плагин или нажмите `Cmd+R`. Версию и описание dev-манифеста обновляет `make dev-link`, после смены версии запустите его ещё раз.
 
 Команды `Копировать для vc.ru`, `Копировать для Дзена` и `Копировать для Смартлаба` есть в палитре, а в меню редактора они собраны в подменю. Если Obsidian не умеет подменю, вместо него появляются плоские пункты. Выделение важнее заметки целиком: пустое выделение берёт весь файл. Frontmatter и H1 отбрасываются, заголовок статьи вставляется в поле заголовка вручную.
 
@@ -56,7 +63,7 @@ gh attestation verify manifest.json -R skushnarev/naborschik
 
 Проверочный workflow `.github/workflows/ci.yml` гоняет `npm ci` и `make check` на push в `main` и на pull request. Если Actions в репозитории выключены, включите их в Settings → Actions → General. Права по умолчанию можно оставить read-only: релизные job сами просят нужные права. Репозиторий должен быть публичным, иначе релиз не скачать без авторизации. Тег создаёт release-please, вручную его пушить не нужно.
 
-Установка из релиза и через BRAT описана в разделе «Установка». Заявка в каталог Community готовится по требованиям community.obsidian.md.
+Установка из каталога Community, из релиза и через BRAT описана в разделе «Установка». Требования каталога и ревью описаны на community.obsidian.md.
 
 ## Три выхода
 
@@ -144,8 +151,9 @@ web/
   sample.ts               встроенная star.png для режима примера
 test/
   fixtures/               входные статьи и golden-выходы
-dist/                     main.js, manifest.json и styles.css, если он есть; в .gitignore
-manifest.json             источник, копируется в dist
+dist/                     production-сборка main.js, manifest.json и styles.css, если он есть; в .gitignore
+dist/dev/                 сгенерированный манифест naborschik-dev и симлинк main.js на ../main.js; в .gitignore
+manifest.json             источник; копируется в dist, из него генерируется dist/dev/manifest.json
 LICENSE                   текст лицензии MIT
 release-please-config.json      настройка версии, changelog и тега
 .release-please-manifest.json   последняя версия для release-please
@@ -156,7 +164,7 @@ CHANGELOG.md                    история релизов, ведёт releas
 
 - `docs/` - процессы, решения и правило недокументированного API.
 - `.scratch/` - спеки и заметки эпиков.
-- `bin/` - CLI задач, проверки документации, чистоты ядра и версии, сборка golden и веб-конвертера.
+- `bin/` - CLI задач, проверки документации, чистоты ядра и версии, сборка golden, веб-конвертера и манифеста dev-плагина.
 - `.github/workflows/` - CI и релиз в GitHub Actions.
 - `.agents/` - скиллы и слэш-команды.
 
