@@ -1,7 +1,7 @@
 ---
 id: REL-28
 title: "Убрать прямые document.createElement в веб-конвертере"
-status: doing
+status: done
 area: release
 kind: refactor
 severity: P2
@@ -9,6 +9,7 @@ milestone: next
 blocked_by: []
 spec: .scratch/release/spec.md
 updated: 2026-11-29
+resolution: fixed
 ---
 
 ## Проблема
@@ -36,3 +37,13 @@ updated: 2026-11-29
 
 - DOM в плагине `src/`: REL-06 и REL-07.
 - Английский README: REL-29.
+
+## Итог
+
+В `web/dom.ts` появились помощники `createEl`, `createDiv`, `createSpan` и `createFragment`. Прямые `document.createElement` и `document.createDocumentFragment` остались только в их телах: по официальному обходу правила `obsidianmd/prefer-create-el` функции с такими именами не репортятся. Все 28 вызовов в `web/main.ts` и оба в `web/preview.ts` переведены на помощники, поведение не изменилось: golden статьи прежний, шаблон и стили собранной страницы совпадают.
+
+Правило `obsidianmd/prefer-create-el` снова включено для `web/**/*.ts`: отключение из REL-06 убрано из `eslint.config.mjs`, причина записана комментарием. Правило действительно работает: `eslint --print-config web/main.ts` даёт `[1]`, пробный прямой вызов в `web/` даёт предупреждение, а `make lint` на текущем коде чистый. `createDiv` и `createSpan` понадобились из-за вызовов вне помощников: там правило просит их вместо `createEl("div")` и `createEl("span")`. `prefer-active-doc` для `web/` остаётся отключённым, это по-прежнему браузерный код без Obsidian.
+
+Тест `test/web-safety.test.ts` проверяет, что прямое создание DOM есть только в `web/dom.ts`, и использует общий помощник `webSources()` вместо трёх копий обвязки. Проверки: `make lint`, `make test` (135 тестов), `make check` и `make public` зелёные.
+
+Осталось внешнее: после релиза `0.1.8` человек пересканирует каталог и убедится, что предупреждение `prefer-create-el` ушло.
