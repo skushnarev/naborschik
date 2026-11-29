@@ -52,7 +52,7 @@ $ARGUMENTS
 | `/grill-me` | Проверить спеку или план на дыры | Вопросы и решения |
 | `/grill-with-docs` | Уточнить домен и термины | `GLOSSARY.md`, ADR в `docs/adr/` |
 | `/to-spec` | Собрать спеку из обсуждения | `.scratch/<feature>/spec.md` |
-| `/to-tickets` | Разбить спеку на задачи | `.scratch/<feature>/issues/*.md` |
+| `/to-tickets` | Разбить спеку на задачи | Задачи в GitHub, эпик-issue с подзадачами |
 | `/implement` | Реализовать задачу | Код, данные, проверки |
 | `/retro`, `/handoff` | Граница среза или длинной сессии | Правки `AGENTS.md`, хендофф |
 | `tdd`, `code-review` | Когда появится код | Тесты и ревью на швах |
@@ -64,7 +64,7 @@ $ARGUMENTS
 3. Скопировать `LICENSE`, если он изменился.
 4. Сверить `description` в `.agents/commands/*.md` с обновлёнными `SKILL.md`.
 5. Запустить `make agents` и открыть новую сессию, чтобы меню увидело правки.
-6. Проверить `make status ARGS="--check"` и `make docs-check`.
+6. Проверить `make tasks-check` и `make docs-check`.
 7. Записать новый коммит источника в этот файл.
 
 ## Ограничения

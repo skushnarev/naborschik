@@ -155,23 +155,25 @@ CHANGELOG.md                    история релизов, ведёт releas
 Остальное в репозитории:
 
 - `docs/` - процессы, решения и правило недокументированного API.
-- `.scratch/` - спеки и задачи эпиков.
-- `bin/` - проверки задач, документации, чистоты ядра, версии, сборка golden и веб-конвертера.
+- `.scratch/` - спеки и заметки эпиков.
+- `bin/` - CLI задач, проверки документации, чистоты ядра и версии, сборка golden и веб-конвертера.
 - `.github/workflows/` - CI и релиз в GitHub Actions.
 - `.agents/` - скиллы и слэш-команды.
 
 ## Задачи
 
-Задачи и спеки это markdown-файлы в `.scratch/`. Одна фича или эпик - одна директория, спека в `spec.md`, задачи в `issues/`. Статус хранится во front matter задачи, а не в тексте документа.
+Задачи и эпики живут в GitHub Issues. Спеки остаются в `.scratch/<эпик>/spec.md`: эпик ссылается на файл, спека перечисляет задачи по номерам. Эпик это issue с метками `epic` и `epic:<feature>` и нативными подзадачами, задача это issue с метками `status:*`, `area:*` и `kind:*`.
 
 ```bash
 make status
 make status ARGS="--all"
 make status ARGS="--area vc-converter"
-make status ARGS="--check"
+make tasks ARGS="ready --area refactor"
+make tasks ARGS="show 78"
+make tasks-check
 ```
 
-Правила и формат: `docs/agents/issue-tracker.md`.
+Правила и полный список команд: `docs/agents/issue-tracker.md`.
 
 ## Проверки
 
@@ -186,9 +188,9 @@ make check
 make hooks
 ```
 
-`make test` гоняет тесты плагина и веб-сборки. `make core-check` проверяет, что ядро, адаптеры и веб-конвертер не импортируют Obsidian. `make version-check` сверяет версию в `package.json`, `package-lock.json` и `manifest.json`. `make lint` запускает recommended-набор `eslint-plugin-obsidianmd` на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяется один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы). `make check` собирает всё вместе: документацию, чистоту ядра, версию, типы, линтер, тесты и сборку. `make hooks` ставит pre-commit с `make check`.
+`make test` гоняет тесты плагина и веб-сборки. `make core-check` проверяет, что ядро, адаптеры и веб-конвертер не импортируют Obsidian. `make version-check` сверяет версию в `package.json`, `package-lock.json` и `manifest.json`. `make lint` запускает recommended-набор `eslint-plugin-obsidianmd` на `src/`, `web/`, `test/` и корневых `package.json`, `manifest.json`, `LICENSE`; с `ARGS="src/core/parse.ts"` проверяется один файл. Запуск идёт с `--max-warnings 0`, поэтому предупреждения тоже валят цель. В `web/` отключено `prefer-active-doc` (там нет Obsidian), в тестах `no-floating-promises` (`node:test` сам ждёт промисы). `make check` собирает всё вместе: документацию, чистоту ядра, версию, типы, линтер, тесты и сборку; сеть и токен ему не нужны. `make hooks` ставит pre-commit с `make check`.
 
-`docs-check` проверяет front matter, ссылки, циклы блокировок и запрещает чеклисты и статусные таблицы в нарративных документах. `make golden` пересобирает golden-фикстуры из `src/`: запускать после правки `article.md` или осознанного изменения выходов.
+`docs-check` запрещает чеклисты и статусные таблицы в нарративных документах. Схему задач, ссылки и циклы блокировок проверяет `make tasks-check` через GitHub API. `make golden` пересобирает golden-фикстуры из `src/`: запускать после правки `article.md` или осознанного изменения выходов.
 
 Почему для проверки типов и линтера закреплён TypeScript 6, а не 7: `docs/adr/0001-typescript-6-for-eslint.md`.
 
