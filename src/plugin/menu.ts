@@ -28,6 +28,9 @@ function addSubmenu(menu: Menu, platforms: PlatformAdapter[], onCopy: CopyHandle
 			}
 
 			const submenu = item.setSubmenu();
+			// Та же иконка, что у стандартного «Копировать» в Obsidian.
+			// Ставим после setSubmenu, чтобы мёртвый пункт при откате остался без иконки.
+			item.setIcon("copy");
 			for (const platform of platforms) {
 				addCopyItem(submenu, platform.title, platform, onCopy);
 			}
