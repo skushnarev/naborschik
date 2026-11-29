@@ -31,3 +31,26 @@ jobs:
 
       - name: Проверить
         run: make check
+
+  tasks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v7
+
+      - name: Поставить Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Поставить зависимости
+        run: npm ci
+
+      - name: Проверить задачи
+        run: make tasks-check

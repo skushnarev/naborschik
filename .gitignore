@@ -8,6 +8,9 @@ node_modules/
 .idea/
 .vscode/
 
+# Кэш задач GitHub
+.cache/
+
 # Сборка плагина
 dist/
 

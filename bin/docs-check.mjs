@@ -1,17 +1,14 @@
 #!/usr/bin/env node
-// Проверяет задачи и не даёт вернуть чеклисты и статусы в нарративные документы.
+// Не даёт вернуть чеклисты и статусы в нарративные документы.
 //
+// Задачи и их статусы живут в GitHub Issues, спеки остаются в `.scratch/`.
 // Запуск: node bin/docs-check.mjs
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
-import { loadTasks, validate } from "./lib/tasks.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const errors = [];
-
-const { tasks, features } = loadTasks(root);
-errors.push(...validate(root, tasks, features));
 
 for (const file of narrativeFiles()) {
   const path = join(root, file);
@@ -29,15 +26,15 @@ for (const file of narrativeFiles()) {
     const location = `${file}:${index + 1}`;
 
     if (/^\s*[-*]\s+\[[ xX]\]/.test(line)) {
-      errors.push(`${location}: чеклист задачи; статус хранится в .scratch/<feature>/issues/`);
+      errors.push(`${location}: чеклист задачи; статус хранится в GitHub Issues`);
     }
 
     if (!isAdr && /^Status:\s*/i.test(line)) {
-      errors.push(`${location}: строка Status устарела; используйте front matter задачи`);
+      errors.push(`${location}: строка Status устарела; статус живёт в метке status:*`);
     }
 
     if (!isAdr && /^Blocked by:\s*/i.test(line)) {
-      errors.push(`${location}: строка Blocked by устарела; используйте blocked_by`);
+      errors.push(`${location}: строка Blocked by устарела; используйте нативные зависимости GitHub`);
     }
 
     if (/^\|\s*[A-Z][A-Z0-9]*-\d{2,}/.test(line)) {
@@ -52,7 +49,7 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Документация в порядке: ${narrativeFiles().length} файлов, задачи без ошибок.`);
+console.log(`Документация в порядке: ${narrativeFiles().length} файлов.`);
 
 function narrativeFiles() {
   const files = [];

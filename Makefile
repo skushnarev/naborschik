@@ -1,12 +1,18 @@
-.PHONY: status docs-check core-check version-check typecheck lint test check build dev golden public hooks agents plugin-link help
+.PHONY: status tasks tasks-check docs-check core-check version-check typecheck lint test check build dev golden public hooks agents plugin-link help
 
 help: ## Показать цели
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
 
-status: ## Задачи: открытые (ARGS="VC-01..VC-05")
-	node bin/status.mjs $(ARGS)
+status: ## Задачи: открытые (ARGS="--area refactor")
+	node bin/tasks.mjs list $(ARGS)
 
-docs-check: ## Проверить задачи и запретить чеклисты в доках
+tasks: ## Задачи GitHub: любая команда (ARGS="ready --area refactor")
+	node bin/tasks.mjs $(ARGS)
+
+tasks-check: ## Проверить схему задач, ссылки и циклы в GitHub
+	node bin/tasks.mjs check
+
+docs-check: ## Запретить чеклисты и статусы в доках
 	node bin/docs-check.mjs
 
 core-check: ## Проверить, что ядро, адаптеры и веб-конвертер не импортируют obsidian
