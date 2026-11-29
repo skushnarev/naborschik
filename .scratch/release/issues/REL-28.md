@@ -1,7 +1,7 @@
 ---
 id: REL-28
 title: "Убрать прямые document.createElement в веб-конвертере"
-status: todo
+status: doing
 area: release
 kind: refactor
 severity: P2

@@ -7,6 +7,8 @@
  * в `innerHTML` нет. Неизвестные теги разворачиваются, сохраняя текст.
  */
 
+import { createEl, createFragment } from "./dom.ts";
+
 const ALLOWED_TAGS = new Set(["a", "b", "br", "em", "i", "p", "strong"]);
 const SKIPPED_TAGS = new Set(["embed", "iframe", "object", "script", "style", "template"]);
 const SAFE_HREF = /^(https?:\/\/|mailto:|\/|#)/i;
@@ -18,7 +20,7 @@ export function appendRichHtml(container: HTMLElement, html: string): void {
 }
 
 function safeChildren(parent: Node): DocumentFragment {
-	const fragment = document.createDocumentFragment();
+	const fragment = createFragment();
 
 	for (const child of Array.from(parent.childNodes)) {
 		const safe = safeNode(child);
@@ -42,7 +44,7 @@ function safeNode(node: Node): Node | null {
 	const children = safeChildren(element);
 	if (!ALLOWED_TAGS.has(tag)) return children;
 
-	const safe = document.createElement(tag);
+	const safe = createEl(tag);
 	if (tag === "a") {
 		const href = element.getAttribute("href") ?? "";
 		if (SAFE_HREF.test(href)) safe.setAttribute("href", href);

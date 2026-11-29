@@ -2,6 +2,7 @@ import { hasFrontmatter } from "../src/core/parse.ts";
 import { PLATFORMS } from "../src/platforms/index.ts";
 import type { Block, ImageResolver, PlatformAdapter, Warning } from "../src/core/types.ts";
 import { convertMarkdown, type Conversion, type PlatformOutput } from "./convert.ts";
+import { createDiv, createEl, createSpan } from "./dom.ts";
 import {
 	createImageEntry,
 	createImageResolver,
@@ -107,7 +108,7 @@ let toastTimer = 0;
 const resolvers = new WeakMap<ImageEntry[], ImageResolver>();
 
 for (const adapter of PLATFORMS) {
-	const button = document.createElement("button");
+	const button = createEl("button");
 	button.type = "button";
 	button.dataset.platform = adapter.id;
 	button.textContent = adapter.title;
@@ -246,19 +247,19 @@ function renderImages(): void {
 
 	imageChipsEl.replaceChildren();
 	for (const entry of state.images) {
-		const chip = document.createElement("span");
+		const chip = createSpan();
 		chip.className = "chip" + (entry.sample ? " chip-sample" : "");
 		chip.title = entry.path + (entry.sample ? " (из примера)" : "");
 
-		const name = document.createElement("span");
+		const name = createSpan();
 		name.className = "chip-name";
 		name.textContent = entry.name;
 
-		const size = document.createElement("span");
+		const size = createSpan();
 		size.className = "chip-size";
 		size.textContent = formatBytes(entry.size);
 
-		const remove = document.createElement("button");
+		const remove = createEl("button");
 		remove.type = "button";
 		remove.className = "chip-remove";
 		remove.textContent = "×";
@@ -295,7 +296,7 @@ function renderImages(): void {
 
 	imageNotesEl.replaceChildren();
 	for (const note of notes) {
-		const line = document.createElement("p");
+		const line = createEl("p");
 		line.className = "image-note" + (note.warn ? " warn" : "");
 		line.textContent = note.text;
 		imageNotesEl.appendChild(line);
@@ -372,7 +373,7 @@ function renderBlocks(blocks: Block[]): void {
 	blocksPanel.replaceChildren();
 
 	if (blocks.length === 0) {
-		const empty = document.createElement("div");
+		const empty = createDiv();
 		empty.className = "empty";
 		empty.textContent = "Пока пусто. Вставь Markdown слева или нажми «Пример».";
 		blocksPanel.appendChild(empty);
@@ -380,25 +381,25 @@ function renderBlocks(blocks: Block[]): void {
 	}
 
 	blocks.forEach((block, index) => {
-		const card = document.createElement("article");
+		const card = createEl("article");
 		card.className = "block-card";
 
-		const head = document.createElement("div");
+		const head = createDiv();
 		head.className = "block-head";
 
-		const badge = document.createElement("span");
+		const badge = createSpan();
 		badge.className = "badge badge-" + block.type;
 		badge.textContent = labelFor(block);
 		head.appendChild(badge);
 
-		const number = document.createElement("span");
+		const number = createSpan();
 		number.className = "block-number";
 		number.textContent = "#" + (index + 1);
 		head.appendChild(number);
 
 		card.appendChild(head);
 
-		const body = document.createElement("div");
+		const body = createDiv();
 		body.className = "block-body";
 		fillPreview(body, block);
 		card.appendChild(body);
@@ -410,7 +411,7 @@ function renderBlocks(blocks: Block[]): void {
 function fillPreview(container: HTMLElement, block: Block): void {
 	switch (block.type) {
 		case "header": {
-			const heading = document.createElement(block.level === 3 ? "h3" : "h2");
+			const heading = createEl(block.level === 3 ? "h3" : "h2");
 			heading.textContent = block.text;
 			container.appendChild(heading);
 			return;
@@ -419,9 +420,9 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			appendRichHtml(container, block.html);
 			return;
 		case "list": {
-			const list = document.createElement(block.ordered ? "ol" : "ul");
+			const list = createEl(block.ordered ? "ol" : "ul");
 			for (const item of block.items) {
-				const li = document.createElement("li");
+				const li = createEl("li");
 				appendRichHtml(li, item.html);
 				list.appendChild(li);
 			}
@@ -429,27 +430,27 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			return;
 		}
 		case "quote": {
-			const quote = document.createElement("blockquote");
+			const quote = createEl("blockquote");
 			appendRichHtml(quote, block.html);
 			container.appendChild(quote);
 			return;
 		}
 		case "code": {
-			const pre = document.createElement("pre");
+			const pre = createEl("pre");
 			pre.className = "code-preview";
-			const code = document.createElement("code");
+			const code = createEl("code");
 			code.textContent = block.text;
 			pre.appendChild(code);
 			container.appendChild(pre);
 			return;
 		}
 		case "table": {
-			const table = document.createElement("table");
-			const thead = document.createElement("thead");
-			const headRow = document.createElement("tr");
+			const table = createEl("table");
+			const thead = createEl("thead");
+			const headRow = createEl("tr");
 
 			block.headers.forEach((header, index) => {
-				const th = document.createElement("th");
+				const th = createEl("th");
 				appendRichHtml(th, header);
 				const align = block.align[index] ?? null;
 				if (align) th.style.textAlign = align;
@@ -460,11 +461,11 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			table.appendChild(thead);
 
 			if (block.rows.length > 0) {
-				const tbody = document.createElement("tbody");
+				const tbody = createEl("tbody");
 				for (const row of block.rows) {
-					const tr = document.createElement("tr");
+					const tr = createEl("tr");
 					row.forEach((cell, index) => {
-						const td = document.createElement("td");
+						const td = createEl("td");
 						appendRichHtml(td, cell);
 						const align = block.align[index] ?? null;
 						if (align) td.style.textAlign = align;
@@ -479,7 +480,7 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			return;
 		}
 		case "image": {
-			const image = document.createElement("img");
+			const image = createEl("img");
 			image.className = "image-preview";
 			image.src = block.src;
 			image.alt = block.alt;
@@ -488,7 +489,7 @@ function fillPreview(container: HTMLElement, block: Block): void {
 			return;
 		}
 		case "delimiter":
-			container.appendChild(document.createElement("hr"));
+			container.appendChild(createEl("hr"));
 			return;
 	}
 }
@@ -528,7 +529,7 @@ function setTab(tab: Tab): void {
 }
 
 function pill(text: string, tone?: "ok" | "warn" | "fail"): HTMLSpanElement {
-	const span = document.createElement("span");
+	const span = createSpan();
 	span.className = "pill" + (tone ? " pill-" + tone : "");
 	span.textContent = text;
 	return span;
